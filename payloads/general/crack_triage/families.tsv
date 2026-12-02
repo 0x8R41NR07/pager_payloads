@@ -1,0 +1,42 @@
+# Crack Triage SSID families. One per line, first match wins.
+# regex (ERE, matched against the LOWER-CASE SSID) <TAB> label <TAB> class <TAB> note
+#
+# class:
+#   QUICK   short default-key keyspace, brute force in minutes/hours on a GPU
+#   DERIVE  default key computed from SSID+BSSID (hand off to KEYSMITH, PR 405)
+#   ISP     ISP gateway, default often a known format; try targeted masks first
+#   WORDS   human-set passwords likely; wordlist + rules
+#   LONG    long random factory key, effectively wordlist-only
+#
+# These are heuristics about the NAME, not proof of a weak key. Verify before
+# you spend GPU time. Authorized targets only. Edit freely.
+
+# --- short / derivable default keys (historically weak) ---
+^upc[0-9]{6,8}$	UPC (Ubee/Technicolor)	QUICK	8 upper-case default, known keyspace / wlan generators
+^tp-link_[0-9a-f]{4,6}$	TP-Link default	DERIVE	some models derive WPS/key from BSSID
+^tendawifi	Tenda	DERIVE	weak default key schemes on older models
+^wlan[0-9a-f]{6}$	Thomson/Technicolor SpeedTouch	DERIVE	SSID+BSSID -> key (stkeys)
+^jazztel_[0-9a-f]{4}$	Jazztel/Comtrend	DERIVE	BSSID-derived default (wlandecrypter family)
+^wlan_[0-9a-f]{4}$	Comtrend/Movistar	DERIVE	BSSID-derived default
+^(orange|bbox|livebox)-[0-9a-f]{4,6}$	Livebox/Orange	DERIVE	some firmwares derive the key
+^dlink-[0-9a-f]{4,6}$	D-Link default	DERIVE	BSSID-based default on several models
+
+# --- ISP gateways: default often a known length/charset, try masks first ---
+^vodafone-[0-9a-f]{4}$	Vodafone EasyBox	ISP	default WPA2 from serial/BSSID on older boxes
+^(fritz!box|fritzbox)	AVM FRITZ!Box	ISP	default is 16-20 digits; mask attack, not dictionary
+^(telekom|speedport)	Telekom Speedport	ISP	default often digits; try digit masks
+^(o2-|o2wlan|hitronhub)	O2/Hitron	ISP	ISP default charset
+^(easybox-|arcor-)	Arcor/EasyBox	ISP	older default-key schemes
+^(magenta|magentawlan)	Magenta	ISP	ISP default
+^(unitymedia|vodafonehotspot|kabel)	Unitymedia/Vodafone Cable	ISP	cable gateway default
+^(sky|bt|skybroadband|plusnet|talktalk|virginmedia)	UK ISP	ISP	known default lengths/charsets
+^(xfinity|xfinitywifi|spectrum|optimum|cox|att|myfiosgateway|verizon)	US ISP	ISP	ISP gateway default
+
+# --- long random factory keys: wordlist-only ---
+^(netgear|orbi)[0-9-]*	Netgear	LONG	default is two words + digits, long; wordlist
+^(asus|rt-ac|rt-ax)	ASUS	LONG	no default WPA key (open setup) or user-set
+^eero	eero	LONG	app-set, no printed default
+
+# --- names that hint at human-chosen passwords: wordlist + rules ---
+(guest|gast|hotspot|free|cafe|coffee|hotel|office|buro|gym|studio)	Human-named	WORDS	likely human password; wordlist + rules
+(home|wifi|wlan|network|familie|family|haus|casa)	Home network	WORDS	likely human password; wordlist + rules
