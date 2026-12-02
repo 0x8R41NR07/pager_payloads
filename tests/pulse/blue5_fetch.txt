@@ -1,0 +1,7 @@
+@ 1796132400
+ ADDRESS            TYPE  PWR  AVG  MIN  MAX   TX    PKTS   FIRST   LAST  INFO       NAME
+ 5A:11:22:33:44:01  LE-R  -56  -56  -71  -54   12     255   1m56s     2s  co 0x004C   mfr=4C0010050100000000
+ DA:11:22:33:44:02  LE-R  -61  -60  -81  -53   -5    1222  13m18s     1s  co 0x065A  DEMO SPEAKER [LE] svc=FCCD mfr=5A060100000000000000
+ 4A:11:22:33:44:03  LE-R  -62  -65  -87  -55   -9     206  13m20s     5s              svc=FE2C,FEAA sd=11162CFE000000000000000000000000000000
+ 00:11:22:33:44:04  DUAL -100 -100 -103  -97    -     155  13m09s    13s  cod 0C043C 32" Demo Monitor svc=110A,110B,110C,110E +128 mfr=75000000
+-- 4 shown, 4 matching, page 1 of 1, 2 frames
