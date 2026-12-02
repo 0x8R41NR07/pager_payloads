@@ -111,4 +111,21 @@ kill -TERM $pid; wait $pid
 cmp -s "$W/pool" "$W/pool.orig" && cmp -s "$W/allow" "$W/allow.orig" || fail "all: not restored"
 R=$(sed -n 's/^results=//p' "$W/lab/test/state")
 awk -F'\t' 'NR > 1 && $3 < 4 { exit 1 }' "$R/results.tsv" || fail "all: every name should have the full airtime"
+# 7. report.html: generated beside the TSVs on finish, self-contained, escaped
+[ -f "$R/report.html" ] || fail "no report.html generated"
+grep -q "<!DOCTYPE html>" "$R/report.html" || fail "report not html"
+grep -q "LURE LAB" "$R/report.html" || fail "report missing title"
+grep -q "Leaderboard" "$R/report.html" || fail "report missing leaderboard"
+grep -qi "<script" "$R/report.html" && fail "report must have no javascript"
+grep -q "http://" "$R/report.html" && fail "report must not fetch external resources"
+# HTML-special SSID is escaped, never emitted raw
+RD=$(mktemp -d); mkdir -p "$RD/2026-01-01_0000_esc"; E="$RD/2026-01-01_0000_esc"
+printf 'rank\tssid\tairtime_s\tclients\tclients_per_hour\tasked\n1\tA&<b>\t3600\t1\t1.0\t0\n' > "$E/results.tsv"
+printf 'A&<b>\n' > "$E/names.txt"; : > "$E/catches.tsv"; : > "$E/probers.tsv"
+printf 'list=/x/esc.txt\nmode=all\nstatus=done\nstarted=1\nended=2\n' > "$E/state"
+bash "$ROOT/payloads/interception/lure_lab/lurelab_report.sh" "$E" >/dev/null || fail "report gen failed"
+grep -q "A&amp;&lt;b&gt;" "$E/report.html" || fail "ssid not html-escaped"
+grep -qF "A&<b>" "$E/report.html" && fail "raw unescaped ssid in report"
+rm -rf "$RD"
+
 echo "runner: ok"
