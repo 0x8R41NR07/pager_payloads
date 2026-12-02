@@ -1,0 +1,7 @@
+# Guest networks, German vs English.
+Gast
+Gäste-WLAN
+Gast WLAN
+Guest
+Guest WiFi
+Visitor WiFi

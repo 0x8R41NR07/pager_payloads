@@ -1,0 +1,7 @@
+# A place people expect WiFi at.
+Hotel Guest
+Airport Free WiFi
+Cafe Guest
+Conference Guest
+Lobby WiFi
+Library WiFi

@@ -1,0 +1,10 @@
+# Open hotspot names many phones in Germany have joined before:
+# these can catch devices that join on their own, no tap needed.
+WIFIonICE
+WIFI@DB
+Telekom
+Vodafone Hotspot
+BayernWLAN
+@BayernWLAN
+freifunk
+Freifunk

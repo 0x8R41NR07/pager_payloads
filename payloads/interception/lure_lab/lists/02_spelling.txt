@@ -1,0 +1,7 @@
+# Same words, different look: caps, separators, spacing.
+FREE WIFI
+free wifi
+Free_WiFi
+Free-WiFi
+FreeWiFi
+Free WiFi
