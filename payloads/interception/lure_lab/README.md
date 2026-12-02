@@ -1,3 +1,6 @@
+<img width="1600" height="840" alt="lure-lab-cover" src="https://github.com/user-attachments/assets/9811eb17-32ec-40ea-a385-a8acce4c6850" />
+
+
 # Lure Lab
 
 A/B testing for bait SSIDs: which network names actually draw clients to the
