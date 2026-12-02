@@ -1,0 +1,9 @@
+# Editor / OS cruft
+*.swp
+.DS_Store
+
+# Build output
+dist/
+
+# Native screen programs (built by tools/build-native.sh)
+payloads/**/bin/
