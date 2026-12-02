@@ -1,0 +1,1028 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pulse</title>
+<style>
+@font-face {
+  font-family: "VGA";
+  src: url(data:font/woff2;base64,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) format("woff2");
+  font-display: block;
+}
+:root {
+  --panel: #0c1115;
+  --surface: #121920;
+  --raise: #182129;
+  --line: #22303a;
+  --ink: #d9e1e6;
+  --muted: #84939e;
+  --faint: #3a4852;
+  --amber: #ffb547;
+  --amber-ink: #1d1406;
+  --blue: #8fb7ff;
+  --alert: #ff7a66;
+  --vga: "VGA", ui-monospace, monospace;
+  --mono: ui-monospace, "SF Mono", "Cascadia Mono", "DejaVu Sans Mono", Menlo, monospace;
+  --sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", sans-serif;
+  --row: 30px;
+  --axis: 24px;
+  --gutter: 28px;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html { background: var(--panel); }
+body {
+  margin: 0;
+  background:
+    radial-gradient(1200px 500px at 85% -10%, rgba(255,181,71,.07), transparent 60%),
+    var(--panel);
+  color: var(--ink);
+  font: 14px/1.45 var(--sans);
+  -webkit-font-smoothing: antialiased;
+}
+main { max-width: 1440px; margin: 0 auto; padding: 0 var(--gutter) 48px; }
+h2 {
+  margin: 0;
+  font: 600 11px/1 var(--mono);
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+button, select, input { font: inherit; color: inherit; }
+button {
+  background: var(--raise);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 6px 11px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+button:hover { border-color: var(--faint); }
+button[aria-pressed="true"] { background: var(--amber); color: var(--amber-ink); border-color: var(--amber); }
+:focus-visible { outline: 2px solid var(--amber); outline-offset: 2px; }
+.vga { font-family: var(--vga); font-weight: normal; }
+
+/* ── header ─────────────────────────────────────────── */
+.bar {
+  display: flex; align-items: center; gap: 18px 28px; flex-wrap: wrap;
+  padding: 22px 0 18px;
+  border-bottom: 1px solid var(--line);
+}
+.brand { display: flex; align-items: center; gap: 14px; }
+.word {
+  font: 32px/1 var(--vga);
+  letter-spacing: .06em;
+  color: var(--amber);
+  text-shadow: 0 0 14px rgba(255,181,71,.45);
+}
+#trace { width: 168px; height: 34px; display: block; }
+.state {
+  display: inline-flex; align-items: center; gap: 8px;
+  font: 600 12px/1 var(--mono); letter-spacing: .08em; text-transform: uppercase;
+  padding: 7px 11px; border-radius: 999px;
+  border: 1px solid var(--line); background: var(--surface);
+}
+.state i { width: 8px; height: 8px; border-radius: 50%; background: var(--muted); }
+.state.live i { background: var(--amber); box-shadow: 0 0 0 0 rgba(255,181,71,.6); animation: beat 2s infinite; }
+.state.live { color: var(--amber); }
+.state.past i { background: #8fb7ff; }
+.state.off i { background: var(--alert); }
+@keyframes beat { 0% { box-shadow: 0 0 0 0 rgba(255,181,71,.55); } 70% { box-shadow: 0 0 0 9px rgba(255,181,71,0); } 100% { box-shadow: 0 0 0 0 rgba(255,181,71,0); } }
+.meta { margin: 0 0 0 auto; display: flex; gap: 22px; flex-wrap: wrap; font: 12px/1.3 var(--mono); color: var(--muted); }
+.meta div { display: flex; flex-direction: column; gap: 3px; }
+.meta dt { font-size: 10px; letter-spacing: .12em; text-transform: uppercase; color: var(--faint); }
+.meta dd { margin: 0; color: var(--ink); }
+
+/* ── now ────────────────────────────────────────────── */
+.now { display: flex; align-items: baseline; gap: 10px 26px; flex-wrap: wrap; padding: 26px 0 8px; }
+.count { font: 64px/1 var(--vga); color: var(--ink); letter-spacing: .02em; }
+.count small { font-size: 32px; color: var(--muted); }
+.now p { margin: 0; color: var(--muted); max-width: 52ch; }
+.now p b { color: var(--ink); font-weight: 600; }
+.notice { margin: 12px 0 0; padding: 10px 14px; border-left: 3px solid var(--alert); background: rgba(255,122,102,.08); color: var(--ink); border-radius: 0 6px 6px 0; }
+
+/* ── time machine ───────────────────────────────────── */
+.panel { margin-top: 22px; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; }
+.panel-head { display: flex; align-items: center; gap: 12px 16px; flex-wrap: wrap; padding: 14px 16px; }
+.panel-head .tools { margin-left: auto; display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+.seg { display: inline-flex; border: 1px solid var(--line); border-radius: 6px; overflow: hidden; }
+.seg button { border: 0; border-radius: 0; background: transparent; }
+.seg button + button { border-left: 1px solid var(--line); }
+.seg button[aria-pressed="true"] { background: var(--amber); color: var(--amber-ink); }
+#goLive[aria-pressed="true"] { box-shadow: 0 0 16px rgba(255,181,71,.35); }
+.timeline-wrap { padding: 0 16px 14px; }
+#timeline { width: 100%; height: 104px; display: block; cursor: ew-resize; touch-action: none; border-radius: 6px; }
+.hint { margin: 8px 0 0; font: 12px var(--mono); color: var(--faint); }
+
+/* ── field ──────────────────────────────────────────── */
+.field-title { display: flex; flex-direction: column; gap: 6px; }
+.field-title strong { font: 600 15px/1.2 var(--sans); color: var(--ink); }
+input[type="search"] {
+  background: var(--panel); border: 1px solid var(--line); border-radius: 6px;
+  padding: 6px 10px; width: 230px; max-width: 100%;
+}
+select { background: var(--raise); border: 1px solid var(--line); border-radius: 6px; padding: 6px 8px; }
+.legend { display: flex; align-items: center; gap: 10px; padding: 0 16px 12px; font: 11px var(--mono); color: var(--muted); flex-wrap: wrap; }
+.scale { position: relative; width: 240px; height: 8px; border-radius: 4px; }
+.scale-ticks { display: flex; justify-content: space-between; width: 240px; }
+.legend .gray { display: inline-block; width: 10px; height: 10px; border-radius: 2px; background: #56646e; vertical-align: -1px; margin-right: 4px; }
+.grid {
+  display: grid;
+  grid-template-columns: minmax(150px, 230px) 1fr 74px;
+  border-top: 1px solid var(--line);
+  max-height: calc(var(--axis) + 12 * var(--row));   /* 12 devices, the rest scrolls */
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+/* the time axis stays on top while the list scrolls */
+.axisrow {
+  grid-column: 1 / -1; display: grid; grid-template-columns: inherit;
+  position: sticky; top: 0; z-index: 1; height: var(--axis); margin-bottom: calc(-1 * var(--axis));
+  background: var(--surface); border-bottom: 1px solid var(--line);
+}
+.axisrow span { font: 10px var(--mono); color: var(--muted); display: flex; align-items: center; padding: 0 16px; letter-spacing: .08em; text-transform: uppercase; }
+#axisCv { display: block; width: 100%; height: var(--axis); }
+.labels, .values { list-style: none; margin: 0; padding: var(--axis) 0 0; }
+.labels li, .values li { height: var(--row); display: flex; align-items: center; }
+.labels li { padding: 0 12px 0 16px; gap: 9px; min-width: 0; }
+.labels li.hot, .values li.hot { background: rgba(255,181,71,.07); }
+.kind { flex: none; width: 7px; height: 7px; border-radius: 2px; }
+.kind.fixed { background: var(--ink); }
+.kind.random { border: 1.5px solid var(--ink); border-radius: 50%; }
+.kind.conn { background: var(--amber); border-radius: 50%; }
+.kind.bt { background: var(--blue); transform: rotate(45deg) scale(.9); border-radius: 1px; }
+.who { min-width: 0; display: flex; flex-direction: column; line-height: 1.15; }
+.who b { font-weight: 600; font-size: 13px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.who span { font: 11px var(--mono); color: var(--muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.cells { position: relative; min-width: 0; }
+#heat { display: block; width: 100%; }
+.values li { justify-content: flex-end; gap: 7px; padding-right: 16px; font: 12px var(--mono); }
+.bars { display: inline-flex; align-items: flex-end; gap: 2px; height: 12px; }
+.bars i { width: 3px; background: var(--faint); border-radius: 1px; }
+.bars i.on { background: currentColor; }
+.tip {
+  position: absolute; pointer-events: none; z-index: 2;
+  background: #05080a; border: 1px solid var(--faint); border-radius: 6px;
+  padding: 7px 9px; font: 12px/1.35 var(--mono); white-space: nowrap;
+  box-shadow: 0 8px 24px rgba(0,0,0,.5);
+}
+.tip b { font: 600 12px var(--sans); }
+.empty { margin: 0; padding: 28px 16px 32px; color: var(--muted); border-top: 1px solid var(--line); }
+
+/* ── pattern of life ────────────────────────────────── */
+.life-body { display: grid; grid-template-columns: 1fr minmax(220px, 300px); gap: 24px; padding: 4px 16px 18px; }
+.days { overflow-x: auto; }
+.days table { border-collapse: separate; border-spacing: 2px; font: 11px var(--mono); color: var(--muted); }
+.days th { font-weight: normal; text-align: right; padding-right: 8px; white-space: nowrap; }
+.days thead th { text-align: center; padding: 0; width: 22px; }
+.days td { width: 22px; height: 22px; border-radius: 3px; background: var(--panel); }
+.days td.gap { background: repeating-linear-gradient(135deg, var(--panel) 0 3px, var(--raise) 3px 5px); }
+.facts { margin: 0; display: grid; gap: 14px; align-content: start; }
+.facts div { border-left: 2px solid var(--line); padding-left: 12px; }
+.facts dt { font: 10px var(--mono); letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
+.facts dd { margin: 3px 0 0; font: 16px/1.3 var(--sans); }
+.facts dd small { display: block; font: 12px var(--mono); color: var(--muted); }
+footer { margin-top: 28px; color: var(--faint); font: 12px/1.6 var(--mono); max-width: 90ch; }
+
+@media (max-width: 720px) {
+  :root { --gutter: 16px; --row: 34px; }
+  .meta { margin-left: 0; width: 100%; }
+  .count { font-size: 48px; }
+  .grid { grid-template-columns: 128px 1fr 52px; }
+  .axisrow span { padding: 0 10px; }
+  .labels li { padding: 0 6px 0 10px; gap: 6px; }
+  .values li { padding-right: 8px; }
+  .bars { display: none; }
+  .life-body { grid-template-columns: 1fr; }
+  input[type="search"] { width: 100%; }
+  .panel-head .tools { margin-left: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .state.live i { animation: none; }
+}
+</style>
+</head>
+<body>
+<main>
+  <header class="bar">
+    <div class="brand">
+      <span class="word">PULSE</span>
+      <canvas id="trace" aria-hidden="true"></canvas>
+    </div>
+    <span class="state" id="state"><i></i><span>Connecting</span></span>
+    <dl class="meta" id="meta"></dl>
+  </header>
+
+  <section class="now" aria-live="polite">
+    <div class="count" id="count">--</div>
+    <p id="nowText">Waiting for the Pager.</p>
+  </section>
+  <div id="notice"></div>
+
+  <section class="panel" aria-label="Time machine">
+    <div class="panel-head">
+      <h2>Time machine</h2>
+      <div class="tools">
+        <button id="play" aria-pressed="false">Play</button>
+        <div class="seg" id="speed" role="group" aria-label="Playback speed">
+          <button data-v="1" aria-pressed="true">1×</button><button data-v="4">4×</button><button data-v="16">16×</button>
+        </div>
+        <div class="seg" id="span" role="group" aria-label="Window">
+          <button data-v="900">15 m</button><button data-v="1800">30 m</button><button data-v="2700">45 m</button><button data-v="3600">1 h</button><button data-v="10800" aria-pressed="true">3 h</button><button data-v="43200">12 h</button><button data-v="86400">24 h</button>
+        </div>
+        <select id="pt" aria-label="Point interval">
+          <option value="0">Points: auto</option>
+          <option value="300">Every 5 min</option>
+          <option value="600">Every 10 min</option>
+          <option value="900">Every 15 min</option>
+          <option value="1800">Every 30 min</option>
+        </select>
+        <button id="goLive" aria-pressed="true">Live</button>
+      </div>
+    </div>
+    <div class="timeline-wrap">
+      <canvas id="timeline" tabindex="0" aria-label="Run timeline. Drag or use arrow keys to travel in time; End returns to live."></canvas>
+      <p class="hint" id="tlHint">Drag across the run to travel back. Amber band: Wi-Fi devices per 15 minutes (low to high estimate). Blue line: Bluetooth devices.</p>
+    </div>
+  </section>
+
+  <section class="panel" aria-label="Devices">
+    <div class="panel-head">
+      <div class="field-title"><h2 id="fieldEyebrow">Live</h2><strong id="fieldTitle">Last 10 minutes</strong></div>
+      <div class="tools">
+        <input type="search" id="q" placeholder="Filter by name, vendor or MAC" aria-label="Filter devices">
+        <div class="seg" id="kind" role="group" aria-label="Device kind">
+          <button data-v="all" aria-pressed="true">All</button><button data-v="fixed">Fixed</button><button data-v="random">Probing</button><button data-v="conn">Connected</button><button data-v="bt">Bluetooth</button>
+        </div>
+        <select id="sort" aria-label="Sort devices">
+          <option value="signal">Strongest signal</option>
+          <option value="recent">Most recent</option>
+          <option value="first">First seen</option>
+          <option value="name">Name</option>
+        </select>
+      </div>
+    </div>
+    <div class="legend" aria-hidden="true">
+      <span>Signal</span>
+      <div><div class="scale" id="scale"></div><div class="scale-ticks"><span>−95</span><span>−80</span><span>−65</span><span>−50</span><span>−35</span><span>dBm</span></div></div>
+      <span><i class="gray"></i>heard, no signal reading</span>
+      <span><i class="kind fixed" style="display:inline-block"></i> fixed MAC</span>
+      <span><i class="kind random" style="display:inline-block"></i> probing, MAC rotates</span>
+      <span><i class="kind conn" style="display:inline-block"></i> connected client</span>
+      <span><i class="kind bt" style="display:inline-block"></i> Bluetooth</span>
+    </div>
+    <div class="grid" id="grid">
+      <div class="axisrow" aria-hidden="true"><span id="rowCount"></span><canvas id="axisCv"></canvas><span></span></div>
+      <ol class="labels" id="labels"></ol>
+      <div class="cells"><canvas id="heat"></canvas><div class="tip" id="tip" hidden></div></div>
+      <ol class="values" id="values"></ol>
+    </div>
+    <p class="empty" id="empty" hidden></p>
+  </section>
+
+  <section class="panel" aria-label="Pattern of life">
+    <div class="panel-head"><h2>Pattern of life</h2><span class="hint" style="margin:0">Average devices per hour, site time. Hatched: not covered.</span></div>
+    <div class="life-body">
+      <div class="days" id="days"></div>
+      <dl class="facts" id="facts"></dl>
+    </div>
+  </section>
+
+  <footer id="foot">Counts are estimates: phones rotate their MAC (counted more than once in the high figure) and identical phones share a fingerprint (counted once in the low one). Idle connected phones rarely transmit, so expect undercounts. Bluetooth counts devices, not people (a phone, a watch and earbuds are three), and BLE addresses rotate about every 15 minutes. Times are site time.</footer>
+</main>
+
+<script>
+"use strict";
+const $ = (id) => document.getElementById(id);
+const DEMO = /[?&]demo\b/.test(location.search);
+const REDUCED = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const DAYS = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
+const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+
+const S = {
+  mode: "live", at: 0, span: 10800, speed: 1, playing: false,
+  kind: "all", q: "", sort: "signal", hover: -1, pt: 0,
+  status: null, live: null, online: false,
+  tz: 0, res: 300, bucket: 900,
+  buckets: new Map(), beats: new Map(), beatTimes: [], meta: new Map(), byWin: new Map(),
+  presence: new Map(), histLoaded: 0, model: null, fineRes: 0, fine: new Map(),
+};
+
+// ── time (always site time: run's UTC offset, not the browser's) ──────
+const pad = (n) => String(n).padStart(2, "0");
+const site = (t) => new Date((t + S.tz) * 1000);
+const hm = (t) => { const d = site(t); return pad(d.getUTCHours()) + ":" + pad(d.getUTCMinutes()); };
+const hms = (t) => hm(t) + ":" + pad(site(t).getUTCSeconds());
+const dayLabel = (t) => { const d = site(t); return DAYS[d.getUTCDay()] + " " + d.getUTCDate() + " " + MONTHS[d.getUTCMonth()]; };
+const dayIndex = (t) => Math.floor((t + S.tz) / 86400);
+function dur(s) {
+  s = Math.max(0, Math.round(s));
+  const d = Math.floor(s / 86400), h = Math.floor(s % 86400 / 3600), m = Math.floor(s % 3600 / 60);
+  return d ? d + " d " + h + " h" : h ? h + " h " + m + " m" : m + " min";
+}
+
+// ── signal colour: indigo (far) → magenta → amber → white-hot (close) ──
+const STOPS = [[-95, [24, 28, 66]], [-85, [52, 34, 108]], [-75, [108, 40, 124]], [-65, [171, 55, 108]],
+               [-55, [228, 94, 80]], [-45, [255, 166, 66]], [-35, [255, 226, 160]], [-25, [255, 249, 236]]];
+function heatRGB(db) {
+  if (db <= STOPS[0][0]) return STOPS[0][1];
+  for (let i = 1; i < STOPS.length; i++) {
+    if (db <= STOPS[i][0]) {
+      const [a, ca] = STOPS[i - 1], [b, cb] = STOPS[i], f = (db - a) / (b - a);
+      return ca.map((v, j) => Math.round(v + (cb[j] - v) * f));
+    }
+  }
+  return STOPS[STOPS.length - 1][1];
+}
+const heat = (db) => "rgb(" + heatRGB(db).join(",") + ")";
+const lum = ([r, g, b]) => 0.2126 * r + 0.7152 * g + 0.0722 * b;
+
+// ── data sources ────────────────────────────────────────────────────────
+async function text(url) {
+  const r = await fetch(url + (url.includes("?") ? "&" : "?") + "t=" + Date.now(), { cache: "no-store" });
+  if (!r.ok) throw new Error(url + ": HTTP " + r.status);
+  return r.text();
+}
+const optional = (url) => text(url).catch(() => "");
+const httpSource = {
+  status: async () => JSON.parse(await text("status.json")),
+  live: async () => JSON.parse(await text("live.json")),
+  history: async () => ({
+    buckets: await optional("data/buckets.csv"), beats: await optional("data/heartbeat.csv"),
+    hist: await optional("data/hist.csv"), devices: await optional("data/devices.tsv"),
+    presence: await optional("data/presence.csv"),
+  }),
+};
+
+function ingest(h) {
+  S.buckets.clear(); S.beats.clear(); S.byWin.clear(); S.presence.clear(); S.beatTimes = [];
+  for (const line of h.buckets.split("\n")) {
+    const f = line.split(","); if (f.length < 9) continue;
+    const b = +f[0], o = S.buckets.get(b) || { lo: 0, hi: 0, pr: 0, conn: 0, bt: 0 };
+    o.lo = Math.max(o.lo, +f[1]); o.hi = Math.max(o.hi, +f[2]); o.pr = Math.max(o.pr, +f[8]); o.conn = Math.max(o.conn, +(f[9] || 0)); o.bt = Math.max(o.bt, +(f[10] || 0));
+    S.buckets.set(b, o);
+  }
+  for (const line of h.beats.split("\n")) {
+    const t = +line.split(",")[0]; if (!t) continue;
+    const b = Math.floor(t / S.bucket) * S.bucket; S.beats.set(b, (S.beats.get(b) || 0) + 1); S.beatTimes.push(t);
+  }
+  for (const line of h.devices.split("\n")) {
+    const f = line.split("\t"); if (f.length < 6) continue;
+    const prev = S.meta.get(f[0]);
+    S.meta.set(f[0], { mac: f[1], kind: f[2], vendor: f[3], name: f[4] || (prev && prev.name) || "", first: +f[5] });
+  }
+  for (const line of h.hist.split("\n")) {
+    const f = line.split(","); if (f.length < 4) continue;
+    const w = +f[0]; let a = S.byWin.get(w); if (!a) S.byWin.set(w, a = []);
+    a.push([f[1], f[2] === "" ? null : +f[2], +f[3]]);
+  }
+  for (const line of h.presence.split("\n")) {
+    const f = line.split(","); if (f.length < 2) continue;
+    if (covered(+f[0])) S.presence.set(f[1], (S.presence.get(f[1]) || 0) + 1);
+  }
+  S.histLoaded = Date.now();
+}
+// A slot counts when the capture ran for 2/3 of the part of it inside the run
+// (a run starting 15:20 has 10 minutes of the 15:15 slot), and that part is 5+ min
+function runSpan() {
+  const st = S.status || {}, s = st.started || 0;
+  const e = st.running ? Math.max(st.hb || 0, (S.live && S.live.now) || 0) : (st.hb || Infinity);
+  return [s, e];
+}
+function covered(b) {
+  const [s, e] = runSpan(), ov = Math.min(b + S.bucket, e) - Math.max(b, s);
+  return ov >= 300 && (S.beats.get(b) || 0) >= Math.floor(ov / 60 * 2 / 3);
+}
+
+// ── labels ──────────────────────────────────────────────────────────────
+function describe(d) {
+  let title = d.name;
+  if (!title) {
+    if (d.kind === "fixed") title = d.vendor || "Unknown maker";
+    else if (d.kind === "conn") title = "Connected client";
+    else if (d.kind === "bt") title = d.vendor || "Bluetooth device";
+    else title = d.vendor ? d.vendor + " device" : "Randomized device";
+  }
+  const how = d.kind === "random" ? "rotating" : d.kind === "conn" ? "per-network MAC"
+    : d.kind === "bt" ? "Bluetooth" + (d.name && d.vendor ? " · " + d.vendor : "") : (d.name && d.vendor ? d.vendor : "");
+  const id = d.mac || "#" + d.key.slice(1, 7);
+  return { title, sub: id + (how ? " · " + how : "") };
+}
+
+// ── models: rows × columns for the device field ─────────────────────────
+function liveModel() {
+  const L = S.live; if (!L) return null;
+  const c0 = Math.floor(L.now / L.res) - L.cells + 1;
+  const rows = L.devices.map((d) => {
+    const m = S.meta.get(d.k) || {};
+    return { key: d.k, mac: d.m || m.mac || "", kind: d.t, vendor: d.v || m.vendor || "", name: d.n || m.name || "",
+             first: d.f, last: d.l, now: d.r, cells: new Map(d.c.map(([i, r]) => [i, r])) };
+  });
+  return { start: c0 * L.res, res: L.res, n: L.cells, rows, live: true };
+}
+// Views of 1 h and less use the 1-minute history (data/fine/<hour>.csv), loaded
+// per hour on demand; only the hour still being written is reloaded.
+function vres() { return S.mode === "past" && S.span <= 3600 && S.fineRes ? S.fineRes : S.res; }
+const fineBusy = new Set();
+function ensureFine(from, to) {
+  if (!S.fineRes || DEMO) return;
+  const st = S.status || {}, nowH = Math.floor(((S.live && S.live.now) || st.hb || 0) / 3600) * 3600;
+  for (let h = Math.floor(from / 3600) * 3600; h <= to; h += 3600) {
+    const got = S.fine.get(h);
+    if (fineBusy.has(h) || (got && !(st.running && h >= nowH && Date.now() - got.at > 30000))) continue;
+    fineBusy.add(h);
+    optional("data/fine/" + h + ".csv").then((txt) => {
+      const wins = new Map();
+      for (const line of txt.split("\n")) {
+        const f = line.split(","); if (f.length < 4) continue;
+        const w = +f[0]; let a = wins.get(w); if (!a) wins.set(w, a = []);
+        a.push([f[1], f[2] === "" ? null : +f[2], +f[3]]);
+      }
+      S.fine.set(h, { at: Date.now(), wins });
+    }).finally(() => { fineBusy.delete(h); if (S.mode === "past") renderField(); });
+  }
+}
+function pastModel() {
+  const res = vres(), n = Math.round(S.span / res), end = Math.floor(S.at / res) * res, start = end - (n - 1) * res;
+  const rows = new Map();
+  for (let i = 0; i < n; i++) {
+    const w = start + i * res, list = res === S.res ? S.byWin.get(w) : (S.fine.get(Math.floor(w / 3600) * 3600) || { wins: new Map() }).wins.get(w);
+    if (!list) continue;
+    for (const [key, r] of list) {
+      let row = rows.get(key);
+      if (!row) {
+        const m = S.meta.get(key) || { kind: key[0] === "f" ? "random" : key[0] === "b" ? "bt" : "fixed" };
+        rows.set(key, row = { key, mac: m.mac || "", kind: m.kind, vendor: m.vendor || "", name: m.name || "",
+                              first: m.first || w, last: w, now: null, cells: new Map() });
+      }
+      row.cells.set(i, r); row.last = w; if (r !== null) row.now = r;
+    }
+  }
+  if (res !== S.res) ensureFine(start, end);
+  return { start, res, n, rows: [...rows.values()], live: false };
+}
+function filtered(model) {
+  const q = S.q.trim().toLowerCase();
+  let rows = model.rows.filter((r) => (S.kind === "all" || r.kind === S.kind) &&
+    (!q || (r.name + " " + r.vendor + " " + r.mac).toLowerCase().includes(q)));
+  const sig = (r) => (r.now === null || r.now === undefined ? -200 : r.now);
+  const by = {
+    signal: (a, b) => sig(b) - sig(a) || b.last - a.last,
+    recent: (a, b) => b.last - a.last || sig(b) - sig(a),
+    first: (a, b) => a.first - b.first,
+    name: (a, b) => describe(a).title.localeCompare(describe(b).title),
+  }[S.sort];
+  return rows.sort(by);
+}
+
+// ── rendering: device field ─────────────────────────────────────────────
+const heatCv = $("heat"), tip = $("tip");
+function canvasFor(cv, cssW, cssH) {
+  const dpr = Math.min(window.devicePixelRatio || 1, 2);
+  if (cv.width !== Math.round(cssW * dpr) || cv.height !== Math.round(cssH * dpr)) {
+    cv.width = Math.round(cssW * dpr); cv.height = Math.round(cssH * dpr);
+  }
+  cv.style.height = cssH + "px";
+  const ctx = cv.getContext("2d"); ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.clearRect(0, 0, cssW, cssH);
+  return ctx;
+}
+const cssVar = (n) => parseFloat(getComputedStyle(document.documentElement).getPropertyValue(n));
+
+function renderField() {
+  const base = S.mode === "live" ? liveModel() : pastModel();
+  if (!base) return;
+  const rows = filtered(base);
+  S.model = { ...base, rows };
+  const res = base.res, end = base.start + (base.n - 1) * res;
+  $("fieldEyebrow").textContent = base.live ? "Live" : "Time machine";
+  $("fieldTitle").textContent = base.live
+    ? "Last " + Math.round(base.n * res / 60) + " minutes · " + rows.length + " device" + (rows.length === 1 ? "" : "s")
+    : dayLabel(base.start) + " " + hm(base.start) + " – " + (dayIndex(base.start) === dayIndex(end) ? "" : dayLabel(end + res) + " ") + hm(end + res) + " · " + rows.length + " devices";
+
+  const empty = $("empty");
+  if (!rows.length) {
+    empty.hidden = false;
+    empty.textContent = base.rows.length ? "No device matches this filter." :
+      base.live ? "Nothing heard in the last 10 minutes. Check that PineAP is running." : "Nothing was recorded in this window. Drag to another part of the run.";
+  } else empty.hidden = true;
+
+  const labels = $("labels"), values = $("values");
+  labels.innerHTML = ""; values.innerHTML = "";
+  for (const [i, r] of rows.entries()) {
+    const d = describe(r), li = document.createElement("li");
+    li.dataset.i = i;
+    li.title = d.title + "\n" + d.sub + "\nfirst seen " + dayLabel(r.first) + " " + hm(r.first) + "\nlast seen " + hms(r.last);
+    li.innerHTML = '<i class="kind ' + r.kind + '"></i><span class="who"><b></b><span></span></span>';
+    li.querySelector("b").textContent = d.title; li.querySelector(".who span").textContent = d.sub;
+    labels.appendChild(li);
+    const v = document.createElement("li"); v.dataset.i = i;
+    if (r.now === null || r.now === undefined) v.innerHTML = '<span style="color:var(--muted)">—</span>';
+    else {
+      const bars = r.now >= -55 ? 4 : r.now >= -67 ? 3 : r.now >= -78 ? 2 : 1;
+      v.style.color = heat(Math.max(r.now, -70));
+      v.innerHTML = '<span class="bars">' + [1, 2, 3, 4].map((k) => '<i class="' + (k <= bars ? "on" : "") + '" style="height:' + (k * 3) + 'px"></i>').join("") + "</span><span>" + r.now + "</span>";
+    }
+    values.appendChild(v);
+  }
+  drawHeat();
+}
+
+function drawHeat() {
+  const m = S.model; if (!m) return;
+  const ROW = cssVar("--row"), AX = cssVar("--axis");
+  const W = heatCv.clientWidth || heatCv.parentElement.clientWidth;
+  const H = AX + m.rows.length * ROW;
+  const ctx = canvasFor(heatCv, W, H), axisCv = $("axisCv"), actx = canvasFor(axisCv, W, AX);
+  const colW = W / m.n, gap = colW > 7 ? 2 : colW > 3 ? 1 : 0;
+  $("rowCount").textContent = m.rows.length > 12 ? m.rows.length + " rows · scroll" : "";
+
+  // time axis (sticky row above the list)
+  actx.font = "11px " + getComputedStyle(document.body).getPropertyValue("--mono");
+  actx.textBaseline = "middle";
+  const every = Math.max(1, Math.ceil(64 / colW));
+  // live: whole minutes (6 cells); past: 1, 2, 5, 10, 15, 30 min, 1, 2, 3, 6, 12 h
+  const step = (m.live ? [6, 12, 18, 30, 60]
+    : [60, 120, 300, 600, 900, 1800, 3600, 7200, 10800, 21600, 43200].map((s) => s / m.res).filter((k) => k >= 1 && k % 1 === 0))
+    .find((k) => k >= every) || every;
+  for (let i = 0; i < m.n; i++) {
+    const t = m.start + i * m.res;
+    if ((m.live ? (m.n - 1 - i) % step : Math.floor(t / m.res) % step) !== 0) continue;
+    const x = i * colW;
+    actx.fillStyle = "#22303a"; actx.fillRect(x, AX - 5, 1, 5);
+    actx.fillStyle = "#84939e";
+    const label = m.live ? (i === m.n - 1 ? "now" : "−" + Math.round((m.n - 1 - i) * m.res / 60) + " min")
+                         : (hm(t) === "00:00" ? dayLabel(t).split(" ").slice(0, 2).join(" ") : hm(t));
+    if (x + 40 < W) actx.fillText(label, x + 3, AX / 2);
+  }
+
+  const showVal = colW >= 15;
+  ctx.font = "600 " + (colW >= 24 ? 10 : 9) + "px " + getComputedStyle(document.body).getPropertyValue("--mono");
+  ctx.textAlign = "center";
+  for (const [r, row] of m.rows.entries()) {
+    const y = AX + r * ROW;
+    if (r === S.hover) { ctx.fillStyle = "rgba(255,181,71,.07)"; ctx.fillRect(0, y, W, ROW); }
+    for (let i = 0; i < m.n; i++) {
+      const x = i * colW;
+      if (!row.cells.has(i)) {
+        if (colW > 5) { ctx.fillStyle = "#1b252d"; ctx.fillRect(x + colW / 2 - 1, y + ROW / 2 - 1, 2, 2); }
+        continue;
+      }
+      const v = row.cells.get(i), rgb = v === null ? [86, 100, 110] : heatRGB(v);
+      const newest = m.live && i === m.n - 1 && !REDUCED;
+      if (newest) { ctx.shadowColor = "rgba(" + rgb.join(",") + ",.9)"; ctx.shadowBlur = 10; }
+      ctx.fillStyle = "rgb(" + rgb.join(",") + ")";
+      const h = ROW - 8, w = Math.max(1, colW - gap);
+      if (ctx.roundRect && w > 4) { ctx.beginPath(); ctx.roundRect(x + gap / 2, y + 4, w, h, Math.min(3, w / 3)); ctx.fill(); }
+      else ctx.fillRect(x + gap / 2, y + 4, w, h);
+      ctx.shadowBlur = 0;
+      if (showVal && v !== null) {
+        ctx.fillStyle = lum(rgb) > 140 ? "rgba(20,14,6,.85)" : "rgba(255,255,255,.82)";
+        ctx.fillText(colW >= 24 ? "−" + -v : String(-v), x + colW / 2, y + ROW / 2 + 0.5);
+      }
+    }
+  }
+  ctx.textAlign = "start";
+}
+
+function heatHover(ev) {
+  const m = S.model; if (!m || !m.rows.length) return;
+  const rect = heatCv.getBoundingClientRect(), ROW = cssVar("--row"), AX = cssVar("--axis");
+  const x = ev.clientX - rect.left, y = ev.clientY - rect.top;
+  const r = Math.floor((y - AX) / ROW), i = Math.floor(x / (rect.width / m.n));
+  setHover(r >= 0 && r < m.rows.length ? r : -1);
+  if (r < 0 || r >= m.rows.length || i < 0 || i >= m.n) { tip.hidden = true; return; }
+  const row = m.rows[r], t = m.start + i * m.res, d = describe(row);
+  const v = row.cells.get(i);
+  tip.innerHTML = "<b></b><br><span></span><br>" + (m.live ? hms(t) + "–" + hms(t + m.res) : dayLabel(t) + " " + hm(t) + "–" + hm(t + m.res)) +
+    "<br>" + (row.cells.has(i) ? (v === null ? "heard, no signal reading" : (m.live ? "" : "peak ") + v + " dBm") : "not heard");
+  tip.querySelector("b").textContent = d.title; tip.querySelector("span").textContent = d.sub;
+  tip.hidden = false;
+  const tw = tip.offsetWidth;
+  tip.style.left = Math.min(Math.max(0, x + 14), rect.width - tw) + "px";
+  tip.style.top = (y + 18) + "px";
+}
+function setHover(r) {
+  if (r === S.hover) return;
+  S.hover = r;
+  for (const ol of [$("labels"), $("values")]) for (const li of ol.children) li.classList.toggle("hot", +li.dataset.i === r);
+  drawHeat();
+}
+heatCv.addEventListener("pointermove", heatHover);
+heatCv.addEventListener("pointerleave", () => { tip.hidden = true; setHover(-1); });
+for (const ol of [$("labels"), $("values")]) {
+  ol.addEventListener("pointerover", (e) => { const li = e.target.closest("li"); if (li) setHover(+li.dataset.i); });
+  ol.addEventListener("pointerleave", () => setHover(-1));
+}
+
+// ── rendering: header, now, trace ───────────────────────────────────────
+// raw = the run's real extent; otherwise padded to at least an hour for drawing
+function runRange(raw) {
+  const st = S.status || {};
+  let t0 = st.started || Infinity, t1 = (S.live && S.live.now) || st.hb || 0;
+  for (const b of S.buckets.keys()) { t0 = Math.min(t0, b); t1 = Math.max(t1, b + S.bucket); }
+  for (const w of S.byWin.keys()) { t0 = Math.min(t0, w); t1 = Math.max(t1, w + S.res); }
+  if (!isFinite(t0)) t0 = t1 - 3600;
+  return [t0, raw ? Math.max(t1, t0 + S.res) : Math.max(t1, t0 + 3600)];
+}
+// Where the viewed window's right edge (S.at) may go. A run longer than the
+// window starts with a full window; a shorter one scrubs from its first column.
+function travelBounds() {
+  const r = S.span <= 3600 && S.fineRes ? S.fineRes : S.res, [t0, t1] = runRange(true), hi = t1 - r;
+  return [t1 - t0 > S.span ? t0 + S.span - r : t0, hi];
+}
+
+function renderHeader() {
+  const st = S.status, state = $("state");
+  let cls = "off", label = "Pager unreachable";
+  if (S.online && st) {
+    if (S.mode === "past") { cls = "past"; label = "Viewing " + dayLabel(S.at) + " " + hm(S.at); }
+    else if (st.running) { cls = "live"; label = "Live · " + hms((S.live && S.live.now) || st.hb); }
+    else { cls = "off"; label = "Run ended " + hm(st.hb); }
+  }
+  state.className = "state " + cls; state.lastElementChild.textContent = label;
+
+  const meta = $("meta"); meta.innerHTML = "";
+  if (!st) return;
+  const now = Math.max(st.hb, (S.live && S.live.now) || 0);
+  const items = [["Started", dayLabel(st.started) + " " + hm(st.started)], [st.running ? "Running for" : "Ran for", dur(now - st.started)]];
+  if (st.running) items.push(["Ends", st.end ? dayLabel(st.end) + " " + hm(st.end) : "when stopped"]);
+  if (st.battery !== null && st.battery !== undefined) items.push(["Battery", st.battery + "%"]);
+  items.push(["Site time", "UTC" + (st.tz >= 0 ? "+" : "−") + Math.abs(st.tz / 3600)]);
+  for (const [k, v] of items) {
+    const div = document.createElement("div"); div.innerHTML = "<dt></dt><dd></dd>";
+    div.firstChild.textContent = k; div.lastChild.textContent = v; meta.appendChild(div);
+  }
+}
+
+function renderNow() {
+  let lo, hi, conn, pr, bt, when;
+  if (S.mode === "live" && S.live) {
+    ({ low: lo, high: hi, conn, probes: pr, bt } = S.live.slot); when = "this quarter hour";
+  } else {
+    const b = Math.floor(S.at / S.bucket) * S.bucket, o = S.buckets.get(b);
+    if (o) ({ lo, hi, conn, pr, bt } = o);
+    when = "at " + dayLabel(b) + " " + hm(b);
+  }
+  if (lo === undefined) { $("count").innerHTML = "--"; $("nowText").textContent = "Nothing recorded " + (when || "yet") + "."; return; }
+  $("count").innerHTML = lo + (hi > lo ? "<small>–" + hi + "</small>" : "");
+  $("nowText").innerHTML = "devices nearby " + when + ". <b>" + conn + "</b> connected client" + (conn === 1 ? "" : "s") +
+    ", <b>" + pr.toLocaleString() + "</b> probe requests heard" +
+    (bt ? ", <b>" + bt + "</b> Bluetooth device" + (bt === 1 ? "" : "s") : "") + ".";
+
+  const notice = $("notice"), st = S.status;
+  let msg = "";
+  if (!S.online) msg = "Can't reach the Pager. Join its network (" + location.host + ") and keep this page open; it reconnects by itself.";
+  else if (st && st.running && S.live && st.hb - S.live.now > 90) msg = "No frames since " + hms(S.live.now) + ". Check that PineAP is running on the Pager.";
+  else if (st && st.running && !S.live) msg = "Capture is starting. The first devices appear within a few seconds of traffic.";
+  notice.innerHTML = msg ? '<p class="notice"></p>' : "";
+  if (msg) notice.firstChild.textContent = msg;
+}
+
+function drawTrace() {
+  const cv = $("trace"), W = cv.clientWidth, H = cv.clientHeight, ctx = canvasFor(cv, W, H);
+  const L = S.live; if (!L) return;
+  const counts = new Array(L.cells).fill(0);
+  for (const d of L.devices) for (const [i] of d.c) counts[i]++;
+  const max = Math.max(4, ...counts), step = W / (L.cells - 1);
+  ctx.beginPath();
+  counts.forEach((c, i) => { const x = i * step, y = H - 3 - (c / max) * (H - 6); i ? ctx.lineTo(x, y) : ctx.moveTo(x, y); });
+  ctx.strokeStyle = "#ffb547"; ctx.lineWidth = 1.6; ctx.lineJoin = "round";
+  ctx.shadowColor = "rgba(255,181,71,.8)"; ctx.shadowBlur = 6; ctx.stroke(); ctx.shadowBlur = 0;
+  const lx = (L.cells - 1) * step, ly = H - 3 - (counts[L.cells - 1] / max) * (H - 6);
+  ctx.fillStyle = "#fff4d6"; ctx.beginPath(); ctx.arc(lx - 1.5, ly, 2.2, 0, 7); ctx.fill();
+}
+
+// ── time machine ────────────────────────────────────────────────────────
+const tl = $("timeline");
+// Time machine strip: one point per interval (5, 10, 15 or 30 min; auto =
+// the finest that leaves ~6 px per point). Each point counts the distinct
+// devices seen in that interval: Wi-Fi = the waterfall's Wi-Fi rows (fixed,
+// probing, connected), BT = Bluetooth rows. Sources: hist.csv (5-min windows)
+// plus the live snapshot for the last minutes hist.csv doesn't have yet.
+const PT_CHOICES = [300, 600, 900, 1800];
+function pointInterval(W) {
+  if (S.pt) return S.pt;
+  const [t0, t1] = runRange(true);
+  return PT_CHOICES.find((p) => (t1 - t0) / p <= W / 6) || 1800;
+}
+function series(P) {
+  const st = S.status || {}, [t0, t1] = runRange(true), [rs, re] = runSpan();
+  const s = rs || t0, end = isFinite(re) && re ? re : t1;
+  const slot = (x) => Math.floor(x / P) * P, sets = new Map();
+  const add = (w, k) => { let o = sets.get(w); if (!o) sets.set(w, o = { wifi: new Set(), bt: new Set() }); (k[0] === "b" ? o.bt : o.wifi).add(k); };
+  for (const [w, list] of S.byWin) for (const [k] of list) add(slot(w), k);
+  const L = S.live;
+  if (st.running && L) {
+    const c0 = Math.floor(L.now / L.res) - L.cells + 1;
+    for (const d of L.devices) for (const [i] of d.c) add(slot((c0 + i) * L.res), d.k);
+  }
+  const beats = new Map();
+  for (const b of S.beatTimes) beats.set(slot(b), (beats.get(slot(b)) || 0) + 1);
+  const pts = [];
+  for (let w = slot(s); w < end; w += P) {
+    const lo = Math.max(w, s), hi = Math.min(w + P, end), ov = hi - lo;
+    const live = !!st.running && w + P > end;          // the interval still filling up
+    if (ov < 60 && !live) continue;
+    const o = sets.get(w), ok = live || !S.beatTimes.length || (beats.get(w) || 0) >= Math.floor(ov / 60 * 2 / 3);
+    pts.push({ w, lo, hi, ok, live, wifi: o ? o.wifi.size : 0, bt: o ? o.bt.size : 0 });
+  }
+  return pts;
+}
+
+function drawTimeline() {
+  const W = tl.clientWidth, H = tl.clientHeight, ctx = canvasFor(tl, W, H);
+  const [t0, t1] = runRange(), top = 8, base = H - 20;
+  const X = (t) => (t - t0) / (t1 - t0) * W;
+  const st = S.status || {}, now = Math.min(t1, (S.live && S.live.now) || st.hb || t1);   // the strip may be padded past now
+  const P = pointInterval(W), pts = series(P);
+  let max = 4;
+  for (const p of pts) if (p.ok) max = Math.max(max, p.wifi, p.bt);
+  const Y = (v) => base - v / max * (base - top);
+  $("tlHint").textContent = "Drag across the run to travel back. Amber: Wi-Fi devices per " + P / 60 +
+    " minutes (fixed, probing and connected). Blue: Bluetooth devices. Dashed: still counting.";
+
+  ctx.fillStyle = "#0c1115"; ctx.fillRect(0, 0, W, H);
+  ctx.font = "11px " + getComputedStyle(document.body).getPropertyValue("--mono"); ctx.textBaseline = "middle";
+  for (let d = dayIndex(t0) + 1; d <= dayIndex(t1); d++) {   // day boundaries
+    const t = d * 86400 - S.tz, x = X(t);
+    ctx.fillStyle = "#22303a"; ctx.fillRect(x, 0, 1, H);
+    ctx.fillStyle = "#84939e"; if (x + 50 < W) ctx.fillText(dayLabel(t), x + 5, H - 9);
+  }
+  // gaps (capture not running for 1/3+ of an interval), hatched
+  ctx.save(); ctx.strokeStyle = "#1e2a33"; ctx.lineWidth = 1;
+  for (const p of pts) {
+    if (p.ok) continue;
+    const x0 = X(p.lo), x1 = X(p.hi);
+    for (let x = x0 - (base - top); x < x1; x += 5) { ctx.beginPath(); ctx.moveTo(Math.max(x, x0), base - Math.max(0, x0 - x)); ctx.lineTo(Math.min(x + (base - top), x1), base - Math.min(base - top, x1 - x)); ctx.stroke(); }
+  }
+  ctx.restore();
+  // curves, broken at gaps; the interval still filling is a dashed tail + dot
+  const runs = []; let cur = [];
+  for (const p of pts) { if (p.ok) cur.push(p); else if (cur.length) { runs.push(cur); cur = []; } }
+  if (cur.length) runs.push(cur);
+  const mid = (p) => X((p.lo + Math.min(p.hi, now)) / 2);
+  for (const run of runs) {
+    const tail = run[run.length - 1].live && run.length > 1 ? run[run.length - 1] : null;
+    const r = tail ? run.slice(0, -1) : run, last = r[r.length - 1], xe = X(Math.min(last.hi, now));
+    ctx.beginPath(); ctx.moveTo(X(r[0].lo), base);
+    for (const p of r) ctx.lineTo(mid(p), Y(p.wifi));
+    ctx.lineTo(xe, Y(last.wifi)); ctx.lineTo(xe, base); ctx.closePath();
+    ctx.fillStyle = "rgba(255,181,71,.10)"; ctx.fill();
+    for (const [key, color, width] of [["wifi", "#ffb547", 2], ["bt", "#8fb7ff", 1.5]]) {
+      ctx.beginPath();
+      r.forEach((p, i) => (i ? ctx.lineTo(mid(p), Y(p[key])) : ctx.moveTo(r.length > 1 ? mid(p) : X(p.lo), Y(p[key]))));
+      if (r.length === 1) ctx.lineTo(xe, Y(last[key]));
+      ctx.strokeStyle = color; ctx.lineWidth = width; ctx.lineJoin = "round"; ctx.stroke();
+      if (tail) {
+        ctx.save(); ctx.setLineDash([3, 3]); ctx.globalAlpha = .7; ctx.lineWidth = 1.5;
+        ctx.beginPath(); ctx.moveTo(mid(last), Y(last[key])); ctx.lineTo(mid(tail), Y(tail[key])); ctx.stroke(); ctx.restore();
+      }
+    }
+    const dot = tail || (last.live ? last : null);
+    if (dot) for (const [key, color] of [["wifi", "#fff4d6"], ["bt", "#cfe0ff"]]) { ctx.fillStyle = color; ctx.beginPath(); ctx.arc(mid(dot), Y(dot[key]), 2.5, 0, 7); ctx.fill(); }
+  }
+  ctx.fillStyle = "#22303a"; ctx.fillRect(0, base, W, 1);
+  ctx.fillStyle = "#84939e"; ctx.fillText(String(max), 4, top + 4);
+
+  // window being viewed
+  const [w0, w1] = S.mode === "live" ? [now - 600, now] : [S.at - S.span + vres(), S.at + vres()];
+  const a = X(w0), b2 = X(w1);
+  ctx.fillStyle = "rgba(143,183,255,.10)"; ctx.fillRect(a, 0, Math.max(3, b2 - a), base);
+  ctx.strokeStyle = S.mode === "live" ? "#ffb547" : "#8fb7ff"; ctx.lineWidth = 1.5;
+  ctx.strokeRect(a + .75, .75, Math.max(3, b2 - a) - 1.5, base - 1.5);
+  ctx.fillStyle = ctx.strokeStyle; ctx.fillRect(b2 - 1.5, 0, 3, base);
+}
+
+function travel(t) {
+  const [lo, hi] = travelBounds(), r = S.span <= 3600 && S.fineRes ? S.fineRes : S.res;
+  S.at = Math.floor(Math.min(Math.max(t, lo), hi) / r) * r;
+  setMode("past");
+}
+function setMode(mode) {
+  S.mode = mode;
+  $("goLive").setAttribute("aria-pressed", mode === "live");
+  if (mode === "live") stopPlay();
+  renderAll();
+}
+let dragging = false;
+function tlPoint(ev) {
+  const r = tl.getBoundingClientRect(), [t0, t1] = runRange();
+  const t = t0 + (ev.clientX - r.left) / r.width * (t1 - t0), [r0, r1] = runRange(true);
+  // long run: pointer = middle of the window; short run: pointer = its right edge
+  if (t >= r1 - S.res && S.status && S.status.running) setMode("live"); else travel(t + (r1 - r0 > S.span ? S.span / 2 : 0));
+}
+tl.addEventListener("pointerdown", (e) => { dragging = true; tl.setPointerCapture(e.pointerId); stopPlay(); tlPoint(e); });
+tl.addEventListener("pointermove", (e) => { if (dragging) tlPoint(e); });
+tl.addEventListener("pointerup", () => { dragging = false; });
+tl.addEventListener("keydown", (e) => {
+  const [, t1] = runRange(true), from = S.mode === "live" ? t1 - S.res : S.at;
+  const step = e.shiftKey ? 3600 : vres();
+  if (e.key === "ArrowLeft") { travel(from - step); e.preventDefault(); }
+  else if (e.key === "ArrowRight") { if (from + step >= t1 - S.res && S.status && S.status.running) setMode("live"); else travel(from + step); e.preventDefault(); }
+  else if (e.key === "End") { setMode("live"); e.preventDefault(); }
+  else if (e.key === "Home") { travel(-Infinity); e.preventDefault(); }
+});
+
+let playTimer = 0;
+function stopPlay() { clearInterval(playTimer); S.playing = false; $("play").textContent = "Play"; $("play").setAttribute("aria-pressed", "false"); }
+$("play").addEventListener("click", () => {
+  if (S.playing) return stopPlay();
+  const [, hi] = travelBounds();
+  if (S.mode === "live" || S.at >= hi - S.res) travel(-Infinity);
+  S.playing = true; $("play").textContent = "Pause"; $("play").setAttribute("aria-pressed", "true");
+  playTimer = setInterval(() => {
+    const end = travelBounds()[1];
+    if (S.at + vres() * S.speed >= end) { stopPlay(); travel(end); return; }
+    travel(S.at + vres() * S.speed);
+  }, REDUCED ? 700 : 260);
+});
+$("goLive").addEventListener("click", () => setMode("live"));
+function segment(id, fn) {
+  $(id).addEventListener("click", (e) => {
+    const b = e.target.closest("button"); if (!b) return;
+    for (const x of $(id).children) x.setAttribute("aria-pressed", x === b);
+    fn(b.dataset.v);
+  });
+}
+segment("speed", (v) => { S.speed = +v; });
+segment("span", (v) => { S.span = +v; if (S.mode === "past") travel(S.at); else renderAll(); });
+segment("kind", (v) => { S.kind = v; renderField(); });
+$("sort").addEventListener("change", (e) => { S.sort = e.target.value; renderField(); });
+try { S.pt = +(localStorage.getItem("pulse.pt") || 0) || 0; } catch (e) { /* no storage */ }
+$("pt").value = String(S.pt);
+$("pt").addEventListener("change", (e) => {
+  S.pt = +e.target.value;
+  try { localStorage.setItem("pulse.pt", String(S.pt)); } catch (err) { /* no storage */ }
+  drawTimeline();
+});
+$("q").addEventListener("input", (e) => { S.q = e.target.value; renderField(); });
+
+// ── pattern of life ─────────────────────────────────────────────────────
+function renderLife() {
+  const hours = new Map();   // "day|hour" -> [sum lo, n]
+  for (const [b, o] of S.buckets) {
+    if (S.beats.size && !covered(b)) continue;
+    const k = dayIndex(b) + "|" + site(b).getUTCHours(), a = hours.get(k) || [0, 0];
+    a[0] += o.lo; a[1]++; hours.set(k, a);
+  }
+  const avg = new Map(); let hmax = 0;
+  for (const [k, [s, n]] of hours) if (n >= 2) { avg.set(k, s / n); hmax = Math.max(hmax, s / n); }
+  const days = [...new Set([...avg.keys()].map((k) => +k.split("|")[0]))].sort((a, b) => a - b);
+  const box = $("days");
+  if (!days.length) { box.innerHTML = '<p class="hint">Needs at least half an hour of capture.</p>'; $("facts").innerHTML = ""; return; }
+
+  let html = "<table><thead><tr><th></th>" + Array.from({ length: 24 }, (_, h) => "<th>" + (h % 3 ? "" : pad(h)) + "</th>").join("") + "</tr></thead><tbody>";
+  for (let d = days[0]; d <= days[days.length - 1]; d++) {
+    const t = d * 86400 - S.tz;
+    html += "<tr><th>" + dayLabel(t) + "</th>";
+    for (let h = 0; h < 24; h++) {
+      const v = avg.get(d + "|" + h);
+      if (v === undefined) { html += '<td class="gap" title="not covered"></td>'; continue; }
+      const f = hmax ? v / hmax : 0;
+      html += '<td title="' + dayLabel(t) + " " + pad(h) + ":00 · ~" + v.toFixed(1) + ' devices" style="background:rgba(255,181,71,' + (0.06 + f * 0.94).toFixed(3) + ')"></td>';
+    }
+    html += "</tr>";
+  }
+  box.innerHTML = html + "</tbody></table>";
+
+  // hour-of-day profile → arrivals, departures, quiet window
+  const prof = new Array(24).fill(null), ps = new Array(24).fill(0), pn = new Array(24).fill(0);
+  for (const [k, v] of avg) { const h = +k.split("|")[1]; ps[h] += v; pn[h]++; }
+  for (let h = 0; h < 24; h++) if (pn[h]) prof[h] = ps[h] / pn[h];
+  const pmax = Math.max(0, ...prof.filter((v) => v !== null));
+  let rise = 0, riseH = -1, fall = 0, fallH = -1;
+  for (let h = 0; h < 24; h++) {
+    const g = (h + 23) % 24; if (prof[h] === null || prof[g] === null) continue;
+    const d = prof[h] - prof[g];
+    if (d > rise) { rise = d; riseH = h; } if (d < fall) { fall = d; fallH = h; }
+  }
+  // Quiet = within 20% of the range above the always-there baseline (printers, cameras never leave)
+  const pmin = Math.min(...prof.filter((v) => v !== null)), quiet = pmin + 0.2 * (pmax - pmin);
+  let best = 0, bestS = 0;
+  for (let s = 0; s < 24; s++) {
+    let n = 0; while (n < 24 && prof[(s + n) % 24] !== null && prof[(s + n) % 24] <= quiet) n++;
+    if (n > best) { best = n; bestS = s; }
+  }
+  let peakB = null;
+  for (const [b, o] of S.buckets) if ((!S.beats.size || covered(b)) && (!peakB || o.lo > S.buckets.get(peakB).lo)) peakB = b;
+  const ncov = [...S.buckets.keys()].filter((b) => !S.beats.size || covered(b)).length;
+  let always = 0; for (const n of S.presence.values()) if (n >= 0.9 * ncov) always++;
+  const hh = (h) => pad((h + 24) % 24) + ":00";
+
+  const facts = [];
+  if (peakB) facts.push(["Busiest", "~" + S.buckets.get(peakB).lo + "–" + S.buckets.get(peakB).hi + " devices", dayLabel(peakB) + " " + hm(peakB)]);
+  if (riseH >= 0) facts.push(["People arrive", hh(riseH - 1) + "–" + hh(riseH), "+" + rise.toFixed(0) + " devices on average"]);
+  if (fallH >= 0) facts.push(["People leave", hh(fallH - 1) + "–" + hh(fallH), fall.toFixed(0) + " devices on average"]);
+  if (best > 0 && best < 24 && pmax > pmin) facts.push(["Quietest", hh(bestS) + "–" + hh(bestS + best), "at most ~" + quiet.toFixed(0) + " devices"]);
+  facts.push(["Always on", always + " device" + (always === 1 ? "" : "s"), "fixed MACs present in 90% of covered time"]);
+  let btB = null;
+  for (const [b, o] of S.buckets) if ((!S.beats.size || covered(b)) && o.bt && (!btB || o.bt > S.buckets.get(btB).bt)) btB = b;
+  if (btB) facts.push(["Bluetooth peak", S.buckets.get(btB).bt + " devices", dayLabel(btB) + " " + hm(btB)]);
+  $("facts").innerHTML = facts.map(() => "<div><dt></dt><dd></dd></div>").join("");
+  [...$("facts").children].forEach((div, i) => {
+    div.firstChild.textContent = facts[i][0];
+    div.lastChild.textContent = facts[i][1];
+    const s = document.createElement("small"); s.textContent = facts[i][2]; div.lastChild.appendChild(s);
+  });
+}
+
+// ── loop ────────────────────────────────────────────────────────────────
+function renderAll() { renderHeader(); renderNow(); renderField(); drawTimeline(); drawTrace(); }
+const SRC = DEMO ? demoSource() : httpSource;
+let historyDirty = true;
+async function tick() {
+  try {
+    S.status = await SRC.status(); S.online = true;
+    S.tz = S.status.tz || 0; S.res = S.status.hist_res || 300; S.bucket = S.status.bucket || 900;
+    if ((S.status.fine_res || 0) !== S.fineRes) { S.fineRes = S.status.fine_res || 0; S.fine.clear(); }
+  } catch (e) { S.online = false; }
+  if (S.online) {
+    try { S.live = await SRC.live(); } catch (e) { /* not written yet */ }
+    if (historyDirty || Date.now() - S.histLoaded > (S.mode === "past" ? 30000 : 60000)) {
+      try { ingest(await SRC.history()); renderLife(); historyDirty = false; } catch (e) { /* keep last */ }
+    }
+    if (S.status && !S.status.running && S.mode === "live" && !S.live) { const [, t1] = runRange(); travel(t1); }
+  }
+  renderAll();
+}
+(function scale() {
+  const stops = STOPS.filter(([db]) => db <= -35);
+  $("scale").style.background = "linear-gradient(90deg," + stops.map(([db, c]) => "rgb(" + c.join(",") + ") " + ((db + 95) / 60 * 100).toFixed(1) + "%").join(",") + ")";
+})();
+let rz = 0;
+addEventListener("resize", () => { cancelAnimationFrame(rz); rz = requestAnimationFrame(() => { drawHeat(); drawTimeline(); drawTrace(); }); });
+tick();
+setInterval(() => { if (!document.hidden) tick(); }, 3000);
+
+// ── demo: a synthetic office so the page can be seen without a Pager ────
+function demoSource() {
+  let seed = 20261022;
+  const rnd = () => { seed |= 0; seed = seed + 0x6D2B79F5 | 0; let t = Math.imul(seed ^ seed >>> 15, 1 | seed); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
+  const pick = (a) => a[Math.floor(rnd() * a.length)];
+  const hex = () => pad(Math.floor(rnd() * 256).toString(16));
+  const tz = -new Date().getTimezoneOffset() * 60, start0 = Math.floor(Date.now() / 1000) - 40 * 3600;
+  const gap = [start0 + 13 * 3600, start0 + 14.5 * 3600];
+  const devs = [];
+  const add = (kind, o) => devs.push({ kind, key: (kind === "random" ? "f" : kind === "bt" ? "b" : "m") + devs.length.toString(16).padStart(8, "0"),
+    mac: kind === "random" || kind === "bt" ? pick(["da", "7a", "3e", "c6"]) + ":" + hex() + ":" + hex() + ":" + hex() + ":" + hex() + ":" + hex()
+                           : (o.oui || pick(["a4:83:e7", "f0:18:98", "3c:22:fb"])) + ":" + hex() + ":" + hex() + ":" + hex(),
+    base: -48 - rnd() * 40, arrive: 7.5 + rnd() * 2.5, leave: 16 + rnd() * 2.5, visitor: rnd() < 0.3, ...o });
+  [["HP-LaserJet-M404", "HP Inc.", "00:68:eb"], ["", "Sonos, Inc.", "5c:aa:fd"], ["", "Hangzhou Hikvision Digital", "c0:56:e3"],
+   ["", "Espressif Inc.", "24:0a:c4"], ["Meeting-Room-TV", "LG Electronics", "a8:23:fe"], ["", "Ubiquiti Inc", "78:8a:20"]]
+    .forEach(([name, vendor, oui]) => add("fixed", { name, vendor, oui, always: true, base: -50 - rnd() * 30 }));
+  for (let i = 0; i < 9; i++) add("fixed", { vendor: pick(["Intel Corporate", "Dell Inc.", "Apple, Inc.", "Samsung Electronics", "Lenovo"]),
+    name: rnd() < 0.5 ? "DESKTOP-" + Math.floor(rnd() * 1e5).toString(36).toUpperCase() : "" });
+  for (let i = 0; i < 34; i++) add("random", { vendor: pick(["Apple", "Apple", "Apple", "Samsung", "", ""]) });
+  for (let i = 0; i < 22; i++) add("conn", { vendor: "" });
+  for (let i = 0; i < 40; i++) add("bt", { vendor: pick(["Apple Nearby", "Apple Nearby", "Apple Find My", "Apple AirPods", "Apple Handoff", "Google", "Samsung", "Garmin", "Microsoft"]) });
+  [["Meeting-Room-TV", "LG Electronics"], ["", "Logitech"]].forEach(([name, vendor]) => add("bt", { name, vendor, always: true, base: -60 - rnd() * 20 }));
+
+  const localH = (t) => ((t + tz) % 86400) / 3600, wday = (t) => (Math.floor((t + tz) / 86400) + 4) % 7;
+  const jitter = (k, t) => { const x = Math.sin(k * 12.9898 + t * 78.233) * 43758.5453; return x - Math.floor(x); };
+  function present(d, t) {
+    if (d.always) return true;
+    const h = localH(t), wd = wday(t), day = Math.floor((t + tz) / 86400), j = jitter(parseInt(d.key.slice(1), 16), day);
+    if (wd === 0 || wd === 6) return d.visitor && h > 11 && h < 13 + j * 3;
+    if (d.visitor) return h > 10 + j * 5 && h < 11 + j * 6;
+    return h > d.arrive + (j - .5) && h < d.leave + (j - .5) && !(h > 12.2 && h < 12.9 && j > .5);
+  }
+  const rssi = (d, t) => Math.round(Math.min(-28, d.base + Math.sin(t / 97 + d.base) * 4 + (jitter(d.base, t) - .5) * 6));
+  const chance = { fixed: .55, random: .22, conn: .7, bt: .9 };
+  function history(now) {
+    const out = { buckets: [], beats: [], hist: [], devices: [], presence: [] };
+    for (const d of devs) out.devices.push([d.key, d.mac, d.kind, d.vendor, d.name || "", start0].join("\t"));
+    for (let t = start0; t < now; t += 60) if (t < gap[0] || t >= gap[1]) out.beats.push(t + ",64");
+    for (let w = Math.floor(start0 / 300) * 300; w < now; w += 300) {
+      if (w >= gap[0] && w < gap[1]) continue;
+      for (const d of devs) if (present(d, w) && jitter(d.base, w) < (d.kind === "random" ? .8 : 1)) out.hist.push(w + "," + d.key + "," + rssi(d, w) + "," + (1 + Math.floor(jitter(w, d.base) * 30)));
+    }
+    for (let b = Math.floor(start0 / 900) * 900; b < now - 900; b += 900) {
+      if (b >= gap[0] && b < gap[1]) continue;
+      const here = devs.filter((d) => present(d, b));
+      const fixed = here.filter((d) => d.kind === "fixed").length, rand = here.filter((d) => d.kind === "random").length;
+      const conn = here.filter((d) => d.kind === "conn").length, bt = here.filter((d) => d.kind === "bt").length;
+      out.buckets.push([b, fixed + Math.ceil(rand * .6), fixed + Math.round(rand * 1.8), fixed, Math.round(rand * 1.8), Math.ceil(rand * .6), 0, 0, rand * 23 + fixed * 4, conn, Math.round(bt * 1.4), 2].join(","));
+      for (const d of here) if (d.kind === "fixed") out.presence.push(b + "," + d.key);
+    }
+    return Object.fromEntries(Object.entries(out).map(([k, v]) => [k, v.join("\n")]));
+  }
+  return {
+    status: async () => ({ running: true, hb: Math.floor(Date.now() / 1000), started: start0, end: 0, battery: 64, tz, bucket: 900, hist_res: 300, ident: 1 }),
+    history: async () => history(Math.floor(Date.now() / 1000)),
+    live: async () => {
+      const now = Math.floor(Date.now() / 1000), res = 10, cells = 60, c0 = Math.floor(now / res) - cells + 1;
+      const devices = [];
+      for (const d of devs) {
+        const c = [];
+        for (let i = 0; i < cells; i++) { const t = (c0 + i) * res; if (present(d, t) && jitter(d.base + i, c0 + i) < chance[d.kind]) c.push([i, rssi(d, t)]); }
+        if (c.length) devices.push({ k: d.key, m: d.mac, t: d.kind, v: d.vendor, n: d.name || "", f: start0, l: (c0 + c[c.length - 1][0]) * res, r: c[c.length - 1][1], c });
+      }
+      const here = devs.filter((d) => present(d, now)), rand = here.filter((d) => d.kind === "random").length, fixed = here.filter((d) => d.kind === "fixed").length;
+      return { now, res, cells, ident: 1, slot: { start: Math.floor(now / 900) * 900, low: fixed + Math.ceil(rand * .6), high: fixed + Math.round(rand * 1.8), probes: rand * 23 + fixed * 4, conn: here.filter((d) => d.kind === "conn").length, bt: Math.round(here.filter((d) => d.kind === "bt").length * 1.4) }, devices };
+    },
+  };
+}
+</script>
+</body>
+</html>
