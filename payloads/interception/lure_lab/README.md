@@ -1,6 +1,3 @@
-<img width="1600" height="840" alt="lure-lab-cover" src="https://github.com/user-attachments/assets/9811eb17-32ec-40ea-a385-a8acce4c6850" />
-
-
 # Lure Lab
 
 A/B testing for bait SSIDs: which network names actually draw clients to the
@@ -43,6 +40,7 @@ Every test leaves a folder behind, also when you end it early:
 
 ```
 /root/loot/lurelab/results/<date>_<time>_<list>/
+  report.html   self-contained dashboard: leaderboard, catch-rate bars, timeline
   results.tsv   rank, ssid, airtime_s, clients, clients_per_hour, asked
   catches.tsv   every join during the test (time, client, ssid, counted 1/0)
   rounds.tsv    which name was on air when
@@ -53,6 +51,12 @@ A join counts for a name while that name was on air (plus 2 min grace), each
 client once per name, the same rule as the TEST tab. Joins come from the alert
 payload's `live.tsv` and PineAP's `hostap_client` table, so a test still has
 results when the alert was off.
+
+Open `report.html` on the laptop (or straight off the device): it has no
+JavaScript and loads nothing external, so it renders anywhere offline and
+drops into an engagement report as-is. It is rebuilt whenever results are
+saved, from the same TSVs, so deleting it and re-running `lurelab_report.sh
+<folder>` regenerates it.
 
 Copy them to the laptop: `scp -r root@172.16.52.1:/root/loot/lurelab/results .`
 
@@ -87,13 +91,14 @@ mips32r2 soft-float, freestanding) and converts `assets/splash.png`.
 
 - `payload.sh`: menu payload, screen loop, confirmations
 - `lurelab_test.sh`: detached test runner (`start <list>` / `restore`)
+- `lurelab_report.sh`: builds `report.html` from a results folder (pure bash + busybox awk, runs on the Pager)
 - `/root/loot/lurelab/`: `live.tsv`, `pool.tsv`, `actions.tsv`, `lists/`, `test/`
 
 ## Status
 
 Firmware 2.1.0. Tested on hardware: screen, splash, board, legend (yes);
 TEST runner (rounds broadcast, pool comes back) yes; joins during a test (Kali box joined "WiFi"); ON AIR ONLY switch, confirmations (not yet). Off-device tests:
-`tests/lurelab/runner_test.sh`.
+`tests/lurelab/runner_test.sh` (incl. report.html generation + HTML escaping).
 
 Authorized use only: your own devices, or an engagement where luring clients
 is in scope.

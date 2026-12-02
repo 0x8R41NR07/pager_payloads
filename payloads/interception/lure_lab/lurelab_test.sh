@@ -47,6 +47,11 @@ API_SOCK=/tmp/api.sock
 
 export PATH="${PATH:-/usr/sbin:/usr/bin:/sbin:/bin}"
 
+# Where this script (and lurelab_report.sh beside it) live. payload.sh
+# runs us as an explicit path, so BASH_SOURCE/$0 are reliable here.
+SELF_DIR=$(cd "$(dirname "${BASH_SOURCE[0]:-$0}")" 2>/dev/null && pwd)
+REPORT="$SELF_DIR/lurelab_report.sh"
+
 log() { echo "$(date +%s) $*" >> "$T/test.log"; }
 setkv() {   # setkv key value: rewrite one key in state
     touch "$T/state"
@@ -169,6 +174,9 @@ save_results() {
     setkv results "$dir"
     cp "$T/state" "$dir/state"
     log "results: $dir"
+    # self-contained report.html beside the TSVs; never let it break teardown
+    if [ -x "$REPORT" ]; then "$REPORT" "$dir" >> "$T/test.log" 2>&1 || log "report: failed";
+    elif [ -n "$REPORT" ] && [ -f "$REPORT" ]; then bash "$REPORT" "$dir" >> "$T/test.log" 2>&1 || log "report: failed"; fi
 }
 
 finish() {   # $1 = done|stopped
