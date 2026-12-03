@@ -1,3 +1,5 @@
+<img width="1600" height="840" alt="1e2f432c-127f-436f-a788-b102d0f8490d" src="https://github.com/user-attachments/assets/c0e3c1dd-5a19-4baf-b7cb-b3cb7a442fad" />
+
 # Pulse
 
 Pattern-of-life profiler for the WiFi Pineapple Pager, with a live dashboard.
