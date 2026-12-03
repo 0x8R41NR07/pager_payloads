@@ -1,0 +1,3 @@
+WEAK	30	c0c70a4c6ca0	HomeNet	6	PSK	CCMP	no	OPEN	WPS PIN (Pixie-Dust); deauth+capture	HASH TRANS	AVM FRITZ!Box 7530	1733220000	142
+TOUGH	60	c0c70a4c6ca1	HomeNet-5G	44	SAE	CCMP	req	-	-	-	AVM FRITZ!Box 7530	1733220050	88
+OPEN	10	aabbccddeeff	CoffeeWiFi	1	-	-	-	-	no real protection	-	-	1733220100	40
