@@ -2,7 +2,7 @@
 # Title: Lure Lab
 # Description: Which bait SSIDs actually catch clients: leaderboard, live catches, prune the pool
 # Author: 0x8R41NR07
-# Version: 0.3
+# Version: 1.0
 # Category: interception
 #
 # Reads PineAP's own record of clients that joined the Pager's APs
