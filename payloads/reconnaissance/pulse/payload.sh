@@ -2,7 +2,7 @@
 # Title: Pulse
 # Description: Pattern-of-life profiler with a live dashboard. Leave it running for hours or days; it counts and names the Wi-Fi and Bluetooth devices nearby, shows their signal live in your browser, and reports when a site is busy, when it empties, and when people arrive and leave.
 # Author: brainrot
-# Version: 0.3
+# Version: 1.0
 # Category: reconnaissance
 
 # ============================================================================
