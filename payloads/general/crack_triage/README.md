@@ -58,8 +58,16 @@ captures already.
 
 ## Status
 
-Firmware 2.1.0. Tested on hardware: not yet. Off-device tests:
-`tests/crack_triage/run.sh` (synthetic hashes, no real captures).
+Firmware 2.1.0. Off-device tests: `tests/crack_triage/run.sh` (synthetic hashes,
+no real captures). **Verified on hardware (2026-12-02)** against a real capture
+corpus (56 `.22000` + 117 pcap, from an older 1.1.3 Pager): the engine triaged
+22 networks, converted all 61 pcaps that lacked a `.22000` via the on-device
+hcxpcapngtool (6.3.1), and wrote a 16-line `best.22000`. It classifies from the
+hash content, not the firmware's filename: captures the firmware named
+`_handshake` that hold only M1/M2 are correctly graded MAYBE (CHAL), and
+`_partial` files that hold a real pair are promoted to TRY (AUTH). The screen
+renders the real triage correctly. (Real captures are never committed; tests use
+synthetic data only.)
 
 Authorized use only: your own networks, or an engagement where cracking is in
 scope.
