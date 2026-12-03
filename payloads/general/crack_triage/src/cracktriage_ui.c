@@ -7,7 +7,7 @@
  *
  * Buttons: UP/DOWN select, LEFT/RIGHT switch view, GREEN open detail, RED back/exit.
  */
-#include "../../../../lib/pagerkit/pk.h"
+#include "../../../../lib/pagerkit/pk_screen.h"
 
 #define C_BG     PK_RGB(3, 6, 10)
 #define C_GREEN  PK_RGB(90, 230, 255)     /* cyan phosphor: a different bench from Lure Lab */
@@ -22,6 +22,9 @@
 #define C_BLACK  PK_RGB(0, 0, 0)
 #define C_WHITE  PK_RGB(235, 250, 255)
 #define C_GREY   PK_RGB(120, 140, 150)
+
+/* palette for the shared screen scaffold (pk_screen.h): the cyan bench */
+static const pks_pal PAL = { C_BG, C_SEL, C_GREEN, C_FAINT, C_WHITE, C_MID, C_DIM, C_FAINT, C_BLACK };
 
 enum { G_QUICK, G_DERIV, G_TRY, G_MAYBE, G_LONG, G_NONE, G_N };
 static const char *GNAME[] = { "QUICK", "DERIV", "TRY", "MAYBE", "LONG", "NONE" };
@@ -58,11 +61,7 @@ static long TZ, NOW_FIX;
 static long now(void) { return NOW_FIX ? NOW_FIX : pk_now(); }
 static char big[1 << 18];
 
-static int fields(char *line, char **f, int max) {
-    int n = 0; f[n++] = line;
-    for (char *p = line; *p && n < max; p++) if (*p == '\t') { *p = 0; f[n++] = p + 1; }
-    return n;
-}
+static int fields(char *line, char **f, int max) { return pks_fields(line, f, max); }
 
 static void load(void) {
     nn = 0; for (int i = 0; i < G_N; i++) cnt[i] = 0;
@@ -92,48 +91,20 @@ static void load(void) {
     }
 }
 
-/* ── helpers ──────────────────────────────────────────────────────────── */
-static char nb[24];
-static const char *num(long v) { return pk_itoa(v, nb); }
-static const char *ago(long t) {
-    static char b[16]; char x[12];
-    if (!t) return "-";
-    long d = now() - t; if (d < 0) d = 0;
-    if (d < 3600) { pk_cpy(b, pk_itoa(d / 60, x), 16); pk_cat(b, "m", 16); }
-    else if (d < 86400) { pk_cpy(b, pk_itoa(d / 3600, x), 16); pk_cat(b, "h", 16); }
-    else { pk_cpy(b, pk_itoa(d / 86400, x), 16); pk_cat(b, "d", 16); }
-    return b;
-}
-static int key(int x, int y, const char *letter, pk_color c, const char *label) {
-    pk_disc(x + 7, y + 7, 7, c); pk_text_c(x + 7, y, letter, C_BLACK, 1);
-    pk_text(x + 20, y, label, C_DIM, 1);
-    return 20 + pk_chars(label) * 8 + 14;
-}
-static int arrows(int x, int y, int vertical, const char *label) {
-    if (vertical) { pk_tri(x, y + 2, 4, PK_UP, C_MID); pk_tri(x, y + 9, 4, PK_DOWN, C_MID); }
-    else { pk_tri(x, y + 4, 4, PK_LEFT, C_MID); pk_tri(x + 6, y + 4, 4, PK_RIGHT, C_MID); }
-    return 14 + pk_text(x + 14, y, label, C_DIM, 1) + 14;
-}
-static void gradepill(int x, int y, int g) {
-    pk_box(x, y, 46, 16, GCOL[g]);
-    pk_text_c(x + 23, y, GNAME[g], GCOL[g], 1);
-}
+/* ── helpers: thin adapters over the shared scaffold (pk_screen.h) ──────── */
+static const char *num(long v) { return pks_num(v); }
+static const char *ago(long t) { return pks_ago(now(), t); }
+static int key(int x, int y, const char *letter, pk_color c, const char *label) { return pks_keyhint(&PAL, x, y, letter, c, label); }
+static int arrows(int x, int y, int vertical, const char *label) { return pks_arrows(&PAL, x, y, vertical, label); }
+static void gradepill(int x, int y, int g) { pk_text(x, y, GNAME[g], GCOL[g], 1); }   /* grade: colour alone, no box */
 
 static int view, sel;
 enum { V_BOARD, V_DETAIL, V_KEY };
 
 static void topbar(void) {
-    pk_rect(0, 0, PK_W, 20, C_SEL);
-    pk_text_glow(6, 2, "CRACK TRIAGE", C_GREEN, C_FAINT, 1);
-    const char *tabs[] = { "LIST", "KEY" };
-    int x = 150, cur = view == V_DETAIL ? V_BOARD : (view == V_KEY ? 1 : 0);
-    for (int i = 0; i < 2; i++) {
-        pk_text(x, 2, tabs[i], i == cur ? C_WHITE : C_DIM, 1);
-        if (i == cur) pk_hline(x, 17, pk_chars(tabs[i]) * 8, C_GREEN);
-        x += pk_chars(tabs[i]) * 8 + 18;
-    }
-    pk_text_r(474, 2, num(nn), C_MID, 1);
-    pk_text_r(474 - pk_chars(num(nn)) * 8 - 2, 2, "nets", C_DIM, 1);
+    static const char *tabs[] = { "LIST", "KEY" };
+    int cur = view == V_DETAIL ? V_BOARD : (view == V_KEY ? 1 : 0);
+    pks_topbar(&PAL, "CRACK TRIAGE", tabs, 2, cur, "nets", nn);
 }
 
 static void stats_strip(int y) {
@@ -154,6 +125,16 @@ static void stats_strip(int y) {
 
 #define ROWS 7
 #define ROWH 17
+static void board_row(int i, int y, int on) {
+    Net *x = &N[i];
+    gradepill(6, y, x->g);
+    pk_text_n(58, y, x->essid, on ? C_WHITE : (x->g == G_NONE ? C_GREY : C_GREEN), 1, 33);
+    pk_color kc = pk_eq(x->kind, "PMKID") ? C_LIME : pk_eq(x->kind, "AUTH") ? C_GREEN : pk_eq(x->kind, "CHAL") ? C_AMBER : C_GREY;
+    pk_text_r(330, y, x->kind, kc, 1);
+    pk_text_r(388, y, num(x->hashes), C_MID, 1);
+    pk_text_r(430, y, num(x->clients), x->clients ? C_MID : C_DIM, 1);
+    pk_text_r(474, y, ago(x->last), C_DIM, 1);
+}
 static void draw_board(void) {
     stats_strip(26);
     if (!nn) {
@@ -167,28 +148,12 @@ static void draw_board(void) {
     pk_dots(0, 59, PK_W, 2, C_FAINT);
     if (sel >= nn) sel = nn - 1;
     if (sel < 0) sel = 0;
-    int first = sel < ROWS ? 0 : sel - ROWS + 1;
-    for (int r = 0; r < ROWS && first + r < nn; r++) {
-        int i = first + r, y = 62 + r * ROWH, on = i == sel;
-        Net *x = &N[i];
-        if (on) { pk_rect(0, y - 1, PK_W, ROWH, C_SEL); pk_rect(0, y - 1, 3, ROWH, C_GREEN); }
-        gradepill(6, y, x->g);
-        pk_text_n(58, y, x->essid, on ? C_WHITE : (x->g == G_NONE ? C_GREY : C_GREEN), 1, 33);
-        pk_color kc = pk_eq(x->kind, "PMKID") ? C_LIME : pk_eq(x->kind, "AUTH") ? C_GREEN : pk_eq(x->kind, "CHAL") ? C_AMBER : C_GREY;
-        pk_text_r(330, y, x->kind, kc, 1);
-        pk_text_r(388, y, num(x->hashes), C_MID, 1);
-        pk_text_r(430, y, num(x->clients), x->clients ? C_MID : C_DIM, 1);
-        pk_text_r(474, y, ago(x->last), C_DIM, 1);
-    }
-    if (nn > ROWS) {
-        int bh = PK_H - 62 - 20, th = bh * ROWS / nn, ty = 62 + bh * first / nn;
-        pk_rect(477, 62, 2, bh, C_FAINT); pk_rect(477, ty, 2, th < 6 ? 6 : th, C_MID);
-    }
+    pks_list(&PAL, 62, ROWS, ROWH, nn, sel, board_row);
 }
 
 static void draw_detail(void) {
     Net *x = &N[sel];
-    gradepill(6, 26, x->g);
+    gradepill(6, 30, x->g);
     pk_text_n(58, 24, x->essid, C_WHITE, 2, 24);
     pk_dots(0, 48, PK_W, 2, C_FAINT);
 
@@ -217,10 +182,8 @@ static void draw_detail(void) {
                 if (*p == ' ' || *p == 0) {
                     char save = *p; *p = 0;
                     if (*s) {
-                        int w = pk_chars(s) * 8 + 10;
-                        pk_box(fx, 107, w, 14, pk_eq(s, "apless") ? C_LIME : C_AMBER);
-                        pk_text(fx + 5, 108, s, pk_eq(s, "apless") ? C_LIME : C_AMBER, 1);
-                        fx += w + 6;
+                        pk_color fc2 = pk_eq(s, "apless") ? C_LIME : C_AMBER;
+                        fx += pk_text(fx, 108, s, fc2, 1) + 12;
                     }
                     if (!save) break;
                     s = p + 1;
@@ -279,27 +242,13 @@ static void draw(void) {
     pk_present();
 }
 
-static void splash(const char *path) {
-    static pk_color img[PK_W * PK_H];
-    if (pk_read_at(path, 0, (char *)img, sizeof img) != (long)sizeof img) return;
-    for (int f = 32; f <= 256; f += 32) {
-        for (int i = 0; i < PK_W * PK_H; i++) pk_fb[i] = pk_shade(img[i], f > 256 ? 256 : f);
-        pk_present();
-        if (pk_wait(40)) return;
-    }
-    for (int i = 0; i < PK_W * PK_H; i++) pk_fb[i] = img[i];
-    pk_present();
-    long until = pk_ms() + 2500;
-    while (pk_ms() < until) if (pk_wait(100)) return;
-}
-
 int pk_main(int argc, char **argv) {
     if (argc < 5) { pk_write(2, "usage: cracktriage-ui triage out tz now\n", 40); return 2; }
     A_TRI = argv[1]; A_OUT = argv[2];
     TZ = pk_atol(argv[3]); NOW_FIX = pk_atol(argv[4]);
     if (argc > 5) view = (int)pk_atol(argv[5]);
     pk_init();
-    if (argc > 6 && argv[6][0]) splash(argv[6]);
+    if (argc > 6 && argv[6][0]) pks_splash(argv[6]);
     load();
     int dirty = 1; long last_draw = 0;
     for (;;) {
