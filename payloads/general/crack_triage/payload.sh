@@ -2,7 +2,7 @@
 # Title: Crack Triage
 # Description: Rank captured handshakes by how likely they are to crack; best-first list + best.22000
 # Author: 0x8R41NR07
-# Version: 0.1
+# Version: 1.0
 # Category: general
 #
 # Reads the handshakes the firmware already captured (/root/loot/handshakes),
