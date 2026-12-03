@@ -8,10 +8,14 @@
 set -euo pipefail
 DIR="${1:?usage: tools/build-native.sh <payload dir>}"
 [ -d "$DIR/src" ] || exit 0
+# Repo root on the include path, so payloads include "lib/pagerkit/pk.h" the same
+# way regardless of how deep they sit (e.g. recon/access_point/<name> vs <cat>/<name>).
+ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 mkdir -p "$DIR/bin"
 for c in "$DIR"/src/*.c; do
     out="$DIR/bin/$(basename "$c" .c | tr _ -)"
     clang --target=mipsel-linux-musl -march=mips32r2 -msoft-float -G0 -Os \
+          -I "$ROOT" \
           -ffreestanding -fno-pic -mno-abicalls -nostdlib -static -fuse-ld=lld \
           -fno-stack-protector -Wall -Wno-unused-function \
           -Wl,-e,__start -Wl,--gc-sections -ffunction-sections -fdata-sections -s \

@@ -17,6 +17,7 @@ ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 SRC="$ROOT/payloads/$PAYLOAD"
 case "$PAYLOAD" in
     alerts/*) DEST="/root/payloads/$PAYLOAD" ;;
+    recon/*)  DEST="/root/payloads/$PAYLOAD" ;;   # targeted (context-menu) payloads: recon/access_point/<name>, recon/client/<name>
     *) DEST="/root/payloads/user/$PAYLOAD" ;;
 esac
 
