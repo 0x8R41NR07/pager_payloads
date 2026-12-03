@@ -2,7 +2,7 @@
 # Title: Grader
 # Description: Passive security grade of every nearby AP from its beacon (PMF, WPS, transition, TKIP)
 # Author: 0x8R41NR07
-# Version: 0.1
+# Version: 1.0
 # Category: reconnaissance
 #
 # Listens on a monitor interface, parses each beacon's RSN / WPA / WPS / RSNX
