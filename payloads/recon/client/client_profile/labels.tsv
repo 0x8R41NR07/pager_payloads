@@ -1,0 +1,10 @@
+# Client Profile - shipped label seed.  sig<TAB>label<TAB>class<TAB>os
+#
+# Fingerprints are device-specific, so this table starts empty: you build it from
+# your OWN devices with learn mode, which appends to /root/loot/clientprofile/learned.tsv
+# (checked before this file). To teach it a device, run the engine with:
+#
+#   CP_LEARN="My iPhone,phone,iOS 18"  (label[,class[,os]])
+#
+# while the engine has just captured that device's frames. An unmatched
+# fingerprint is reported as "unknown" with its evidence - never a guessed OS.
