@@ -266,7 +266,7 @@ DISP_SSID=$SSID; [ -z "$DISP_SSID" ] && DISP_SSID="<hidden>"
     fi
     if [ "${RECON_CLIENTS:-0}" -gt 0 ] 2>/dev/null; then
         echo
-        echo "CLIENTS with a captured handshake ($RECON_CLIENTS of ${CLIENTS:-0} detected):"
+        echo "CLIENTS with a captured handshake ($RECON_CLIENTS):"
         while IFS="$(printf '\t')" read -r cm cv; do
             echo "  $(printf '%s' "$cm" | sed 's/../&:/g; s/:$//')"
         done < "$CLI"
@@ -309,7 +309,7 @@ h1{font-size:22px;margin:0 0 2px}.sub{color:var(--dim);margin:0 0 18px;word-brea
 .card{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:14px 16px;margin:12px 0}
 .card h2{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--dim);margin:0 0 10px}
 table{width:100%;border-collapse:collapse}td{padding:3px 0;vertical-align:top}
-td.k{color:var(--dim);width:150px;white-space:nowrap}td.v{color:var(--white)}
+td.k{color:var(--dim);width:150px;white-space:nowrap;padding-right:16px}td.v{color:var(--white)}
 .pill{display:inline-block;padding:1px 8px;border-radius:3px;font-size:13px;color:#000;font-weight:700}
 .mono{color:var(--mid)}.muted{color:var(--dim)}
 .foot{color:var(--dim);font-size:12px;margin-top:18px;border-top:1px solid var(--line);padding-top:10px}
@@ -353,7 +353,7 @@ HTMLHS
 
 if [ "${RECON_CLIENTS:-0}" -gt 0 ] 2>/dev/null; then
     echo "<div class=\"card\"><h2>Clients with a captured handshake</h2>"
-    echo "<p class=\"muted\">${RECON_CLIENTS} of ${CLIENTS:-0} detected clients have a handshake on file.</p><table>"
+    echo "<p class=\"muted\">${RECON_CLIENTS} client$([ "$RECON_CLIENTS" = 1 ] || printf s) with a captured handshake on file.</p><table>"
     while IFS="$(printf '\t')" read -r cm cv; do
         cmc=$(printf '%s' "$cm" | sed 's/../&:/g; s/:$//')
         echo "<tr><td class=\"k mono\">${cmc}</td><td class=\"v muted\">${cv}</td></tr>"
