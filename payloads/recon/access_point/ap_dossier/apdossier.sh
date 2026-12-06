@@ -170,12 +170,18 @@ kv hs "$HS"
 # recon.db: handshake-confirmed clients + handshake count, now that APH is known
 # ---------------------------------------------------------------------------
 if [ -n "$APH" ]; then
+    # An AP's BSSID maps to MANY wifi_device.hash rows - one per scan session -
+    # and handshake.aphash references whichever hash was current when the
+    # handshake was captured, not the single hash $APH happens to resolve to
+    # (ssid ... LIMIT 1). Matching on $APH alone silently drops real
+    # handshake-clients. Match the FULL set of this BSSID's wifi_device hashes.
+    APHSET="SELECT wifi_device FROM ssid WHERE lower(replace(bssid,':',''))='$BN'"
     sq "SELECT DISTINCT w.mac FROM handshake h JOIN wifi_device w ON w.hash=h.stahash
-        WHERE h.aphash=$APH AND h.stahash IS NOT NULL;" | while IFS= read -r m; do
+        WHERE h.aphash IN ($APHSET) AND h.stahash IS NOT NULL;" | while IFS= read -r m; do
         [ -n "$m" ] && printf '%s\thandshake\n' "$(norm "$m")" >> "$CLI"
     done
-    RECON_CLIENTS=$(grep -c . "$CLI" 2>/dev/null || echo 0)
-    RECON_HS=$(sq "SELECT count(*) FROM handshake WHERE aphash=$APH;")
+    RECON_CLIENTS=$(grep -c . "$CLI" 2>/dev/null)
+    RECON_HS=$(sq "SELECT count(*) FROM handshake WHERE aphash IN ($APHSET);")
     [ -n "$RECON_HS" ] && kv recon_handshakes "$RECON_HS"
 fi
 kv recon_ok "$RECON_OK"
@@ -207,7 +213,7 @@ awk -F'\t' '{ if (!($1 in seen)) { seen[$1]=1; name[$1]=$2; order[++n]=$1 }
              else if (name[$1]=="" && $2!="") name[$1]=$2 }
             END { for (i=1;i<=n;i++) print order[i] "\t" name[order[i]] }' "$STMP" > "$SIB"
 rm -f "$STMP"
-SIBLINGS=$(grep -c . "$SIB" 2>/dev/null || echo 0)
+SIBLINGS=$(grep -c . "$SIB" 2>/dev/null)
 kv siblings "$SIBLINGS"
 
 # ---------------------------------------------------------------------------
