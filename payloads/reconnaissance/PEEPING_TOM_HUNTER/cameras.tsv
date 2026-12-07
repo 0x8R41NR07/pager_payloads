@@ -1,0 +1,165 @@
+# PEEPING TOM HUNTER camera-signature database. One signature per line, first match wins.
+#
+#   kind <TAB> pattern <TAB> vendor <TAB> confidence <TAB> note
+#
+# kind:
+#   oui     first 3 octets, 6 hex lower-case, NO separators (matches the recon.db
+#           join style: lower(replace(mac,':','')) ). Compared against a device's
+#           MAC prefix.
+#   ssid    ERE (busybox awk), matched against the LOWER-CASE SSID.
+#   btname  ERE, matched against the LOWER-CASE Bluetooth/BLE device name.
+#   btuuid  4 hex lower-case BLE service UUID (16-bit), exact match.
+#
+# confidence:
+#   high    brand-registered signature (a named camera-ONLY vendor). Strong on its own.
+#   med     camera-ish but shared (a vendor that also makes routers, a generic SSID
+#           word, a mic-capable BT profile). Shows as MAYBE; a second signal makes STRONG.
+#   low     broad platform/chipset OUI shared by countless non-cameras. A hint only —
+#           the engine SUPPRESSES a low signal that stands alone (needs corroboration).
+#
+# HONESTY / CAVEATS (read before trusting this):
+#   * TIGHTENED 2026-12-07 against a real field recon.db to cut false positives:
+#       - removed OUI a0e4cb ("Dahua") — it matched a row of o2-WLAN home routers;
+#       - removed the bare Espressif/Realtek chipset OUIs — every ESP32/RTL gadget
+#         (modems, smart dongles) tripped them; DIY cams are still caught by the
+#         esp32cam/espcam SSID names instead;
+#       - demoted TP-Link + Raspberry Pi/Jetson OUIs (they make far more non-cameras
+#         than cameras) so a bare hit is MAYBE/suppressed, not STRONG;
+#       - anchored short SSID/BT words (arlo, blink, nest, cam) to word boundaries so
+#         they stop matching "Karlo", "StinkerBlinker", "honest", etc.
+#   * OUI->vendor rows seeded from FlockAudit (hak5 PR 305) + Chasing Your Tail NG
+#     (PR 294); NOT all IEEE-verified. Verify + confirm on real cameras before trust.
+#   * MAC randomization: many devices/phones randomize their MAC, so the real vendor
+#     OUI may never appear. Combine OUI with SSID / BT / traffic evidence.
+#   * A conflict is marked inline (e.g. accc8e). Resolve against IEEE before trust.
+#   * This finds RADIO-ACTIVE cameras (streaming / cloud / BLE). A cam recording to
+#     a local SD card with radios off is invisible to any passive RF sweep.
+#   Authorized / own-premises use. Edit freely.
+
+# ============================================================================
+# Wi-Fi OUIs — named consumer camera vendors (high; camera-only brands)
+# ============================================================================
+oui	9cb8b5	Hikvision	high
+oui	c80210	Hikvision	high
+oui	f09e4a	Hikvision	high
+oui	b4a382	Hikvision	high
+oui	d075a7	Hikvision	high
+oui	54c415	Hikvision	high
+oui	001a22	Hikvision	high	from FlockAudit
+oui	4419b6	Hikvision	high	from FlockAudit
+oui	bcad28	Hikvision	high	from FlockAudit
+oui	c42f90	Hikvision	high	from FlockAudit
+oui	c056e3	Hikvision	high	from FlockAudit
+oui	706aeb	Dahua	high
+oui	2857be	Dahua	high	from FlockAudit
+oui	3cef8c	Dahua	high	from FlockAudit
+oui	bc32b2	Dahua	high	from FlockAudit
+oui	7cc2c6	Reolink	high
+oui	ec71db	Wyze	high
+oui	a85b4f	Wyze	high
+oui	2caa8e	Arlo	high
+oui	e09ad9	Arlo	high
+oui	308cfb	Eufy	high
+oui	64a2f9	Ring	high
+oui	b009da	Ring	high
+oui	c4dee2	Nest/Google	high
+oui	18b430	Nest/Google	high
+oui	d42b4f	D-Link	high	camera lines
+oui	1c7ee5	D-Link	high	camera lines
+oui	b0be76	Foscam	high
+oui	002661	Foscam	high
+oui	b4f1e8	Amcrest	high
+
+# ============================================================================
+# Wi-Fi OUIs — pro / IP / ALPR camera vendors (high-med; from FlockAudit)
+# ============================================================================
+oui	706d15	Hanwha/Wisenet	high
+oui	000918	Hanwha/Wisenet	high
+oui	0004f3	Vivotek	high
+oui	0002d1	Mobotix	high
+oui	00408c	Axis	high
+oui	ac1a58	Axis	high
+oui	accc8e	Axis	low	CONFLICT: FlockAudit=Axis, CYT=Hikvision — verify IEEE
+oui	c03fd5	Bosch/Azena	med	ALPR context
+oui	b8a44f	Genetec	med	ALPR context
+oui	001e64	March Networks	med	ALPR context
+
+# ============================================================================
+# Wi-Fi OUIs — vendors that make MANY non-cameras too (med — needs SSID to be STRONG)
+# ============================================================================
+oui	907240	TP-Link	med	TP-Link OUI — mostly routers; a Tapo SSID makes it STRONG
+oui	50c7bf	TP-Link	med	TP-Link OUI — mostly routers (matched a FRITZ repeater in the field)
+oui	54af97	TP-Link	med	TP-Link OUI — mostly routers
+
+# ============================================================================
+# Wi-Fi OUIs — SBC / DIY camera platforms (low — broad; suppressed unless corroborated)
+# ============================================================================
+oui	b827eb	Raspberry Pi	low	DIY-cam SBC, but also media centres / pi-hole / etc.
+oui	dca632	Raspberry Pi	low
+oui	e45f01	Raspberry Pi	low
+oui	00044b	NVIDIA Jetson	low	AI-cam / edge platform, but general-purpose too
+oui	48b02d	NVIDIA Jetson	low
+
+# ============================================================================
+# SSID patterns (ERE vs lower-case SSID) — setup/AP-mode names cams broadcast.
+# Distinctive brand words match as substrings; short/common words are anchored to
+# word boundaries ( (^|[^a-z])word([^a-z]|$) ) so they don't match inside other names.
+# ============================================================================
+ssid	hikvision	Hikvision	high
+ssid	hik[-_]	Hikvision	high
+ssid	dahua	Dahua	high
+ssid	^dh-	Dahua	med
+ssid	reolink	Reolink	high
+ssid	wyze	Wyze	high
+ssid	(^|[^a-z])arlo([^a-z]|$)	Arlo	high	anchored: not "Karlo"/"Marlon"
+ssid	ring[-_]	Ring	high
+ssid	foscam	Foscam	high
+ssid	eufy	Eufy	high
+ssid	ezviz	EZVIZ (Hikvision)	high
+ssid	amcrest	Amcrest	high
+ssid	annke	Annke	high
+ssid	uniview	Uniview	high
+ssid	^axis-	Axis	high
+ssid	lorex	Lorex	high
+ssid	swann	Swann	high
+ssid	wansview	Wansview	high
+ssid	vstarcam	VStarcam	high
+ssid	sricam	Sricam	high
+ssid	xmeye	XMeye (generic NVR)	high
+ssid	tplinkbaby	TP-Link	high
+ssid	tapo	TP-Link Tapo	high
+ssid	(^|[^a-z])nest([^a-z]|$)	Nest/Google	med	anchored: not "honest"
+ssid	(^|[^a-z])blink([^a-z]|$)	Blink	med	anchored: not "StinkerBlinker"
+ssid	esp32[-_]?cam	DIY ESP32-CAM	high
+ssid	espcam	DIY ESP-CAM	high
+ssid	ip[-_]?cam(era)?	generic IP camera	med
+ssid	[-_]cam[-_]	generic camera	med
+ssid	cctv	generic CCTV	med
+ssid	nvr[-_]	generic NVR	med
+ssid	door[-_]?bell	video doorbell	med
+
+# ============================================================================
+# Bluetooth — BLE service UUIDs (16-bit, lower-case)
+# ============================================================================
+btuuid	ffe0	BLE Camera Control	high	camera control service
+btuuid	ffe1	BLE Camera Stream	high	camera data stream
+btuuid	1112	Headset Audio GW	med	mic-capable (audio, not proof of camera)
+btuuid	111f	Handsfree Audio GW	med	mic-capable
+btuuid	1843	Audio Input Control	med	mic-capable
+btuuid	184e	Audio Stream	med	mic-capable
+btuuid	fe59	Nordic UART/DFU	low	common in BLE IoT incl. some cams (setup/OTA)
+
+# ============================================================================
+# Bluetooth — device-name patterns (ERE vs lower-case name). Short words anchored.
+# ============================================================================
+btname	wyze	Wyze	high
+btname	(^|[^a-z])arlo([^a-z]|$)	Arlo	high	anchored
+btname	(^|[^a-z])blink([^a-z]|$)	Blink	med	anchored
+btname	(^|[^a-z])ring([^a-z]|$)	Ring	med	anchored
+btname	reolink	Reolink	high
+btname	eufy	Eufy	high
+btname	(^|[^a-z])nest([^a-z]|$)	Nest/Google	med	anchored
+btname	ezviz	EZVIZ	high
+btname	tapo	TP-Link Tapo	high
+btname	^yi[- ]	YI	med
+btname	(^|[^a-z])cam([^a-z]|$)	generic camera	med	anchored bare 'cam'
