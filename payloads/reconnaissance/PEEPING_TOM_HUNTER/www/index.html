@@ -1,0 +1,561 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b0f14">
+<title>PEEPING TOM HUNTER</title>
+<!--
+  PEEPING TOM HUNTER web UI — mobile-first camera locator for the WiFi Pineapple Pager.
+  Self-contained: no external assets, no frameworks. Receive-only display.
+
+  Data contract (files served next to this page; both OPTIONAL):
+    found.tsv    the engine's cameras_found.tsv, verbatim. 10 TAB columns:
+                 kind  mac  vendor  confidence  signals  band  chan  signal  name  evidence
+    locate.json  the live locate sampler's current reading for the locked target:
+                 {"mac":"..","vendor":"..","name":"..","rssi":-47,"peak":-41,"ts":169..}
+                 Absent = no target locked (pick one on the Pager panel).
+
+  Walk-and-tag marks are kept in the browser (localStorage, per target MAC) — the
+  single static receiver can't triangulate, so the heatmap is a RELATIVE map you
+  build by tapping the room cell where you're standing. Honest, not GPS.
+-->
+<style>
+  :root{
+    --bg:#0b0f14; --bg2:#121922; --card:#161f2b; --line:#243245;
+    --ink:#e9eef5; --dim:#8aa0b6; --faint:#5b6f85;
+    --accent:#ff5a7a;           /* camera / alert */
+    --amber:#ffb547; --slate:#6b7f96; --cyan:#4fd6e6;
+    --strong:#ff5a7a; --maybe:#ffb547; --weak:#6b7f96;
+    --shadow:0 8px 28px rgba(0,0,0,.45);
+    --r:16px;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;background:var(--bg);color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,system-ui,sans-serif;
+    -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+  body{padding:
+    calc(env(safe-area-inset-top) + 0px)
+    env(safe-area-inset-right)
+    calc(72px + env(safe-area-inset-bottom))
+    env(safe-area-inset-left);
+    min-height:100vh;overscroll-behavior-y:contain}
+  .wrap{max-width:560px;margin:0 auto;padding:0 14px}
+
+  /* header */
+  header{position:sticky;top:0;z-index:20;background:linear-gradient(180deg,var(--bg) 70%,rgba(11,15,20,0));
+    padding:calc(env(safe-area-inset-top) + 12px) 14px 10px}
+  .brand{display:flex;align-items:center;gap:10px;max-width:560px;margin:0 auto}
+  .lens{width:30px;height:30px;flex:0 0 auto;position:relative}
+  .lens:before,.lens:after{content:"";position:absolute;inset:0;border-radius:50%}
+  .lens:before{border:2px solid var(--accent);opacity:.9}
+  .lens:after{inset:7px;background:radial-gradient(circle at 35% 30%,#fff2,transparent 60%),var(--accent);opacity:.85}
+  .ping{position:absolute;inset:0;border-radius:50%;border:2px solid var(--accent);
+    animation:ping 2.4s ease-out infinite}
+  @keyframes ping{0%{transform:scale(.6);opacity:.7}100%{transform:scale(1.9);opacity:0}}
+  h1{font-size:19px;letter-spacing:.3px;margin:0;font-weight:700}
+  h1 small{display:block;font-size:11px;color:var(--dim);font-weight:500;letter-spacing:.6px;text-transform:uppercase}
+  .demoflag{margin-left:auto;font-size:10px;font-weight:700;letter-spacing:.8px;
+    color:#0b0f14;background:var(--amber);padding:3px 7px;border-radius:999px;display:none}
+  body.demo .demoflag{display:inline-block}
+
+  /* summary chips */
+  .chips{display:flex;gap:8px;margin:4px auto 2px;max-width:560px;flex-wrap:wrap}
+  .chip{background:var(--bg2);border:1px solid var(--line);border-radius:999px;
+    padding:6px 11px;font-size:12px;color:var(--dim);display:flex;gap:6px;align-items:center}
+  .chip b{color:var(--ink);font-size:13px}
+  .chip .dot{width:8px;height:8px;border-radius:50%}
+
+  /* views */
+  .view{display:none;animation:fade .22s ease}
+  .view.on{display:block}
+  @keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+
+  /* found cards */
+  .card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);
+    padding:14px;margin:10px 0;box-shadow:var(--shadow);position:relative;overflow:hidden}
+  .card:active{transform:scale(.995)}
+  .card .edge{position:absolute;left:0;top:0;bottom:0;width:4px}
+  .card .top{display:flex;align-items:center;gap:10px}
+  .vendor{font-size:17px;font-weight:700}
+  .pill{margin-left:auto;font-size:11px;font-weight:700;letter-spacing:.5px;
+    padding:4px 9px;border-radius:999px;color:#0b0f14}
+  .pill.STRONG{background:var(--strong)} .pill.MAYBE{background:var(--maybe)} .pill.WEAK{background:var(--weak)}
+  .meta{color:var(--dim);font-size:12.5px;margin-top:6px;display:flex;gap:10px;flex-wrap:wrap}
+  .meta .mono{font-variant-numeric:tabular-nums;font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
+  .bar{height:7px;border-radius:999px;background:#0c1218;margin-top:10px;overflow:hidden}
+  .bar>i{display:block;height:100%;border-radius:999px}
+  .ev{margin-top:9px;display:flex;gap:6px;flex-wrap:wrap}
+  .ev span{font-size:10.5px;color:var(--faint);background:#0d141c;border:1px solid var(--line);
+    padding:2px 7px;border-radius:6px;font-family:ui-monospace,Menlo,monospace}
+  .hint{color:var(--faint);font-size:12px;text-align:center;margin:26px 10px}
+
+  /* locate */
+  .loc-head{display:flex;align-items:baseline;gap:8px;margin:12px 2px 2px}
+  .loc-head .v{font-size:18px;font-weight:700}
+  .loc-head .m{color:var(--dim);font-size:12px;font-family:ui-monospace,Menlo,monospace;margin-left:auto}
+  .readout{background:var(--card);border:1px solid var(--line);border-radius:var(--r);
+    padding:18px;box-shadow:var(--shadow);text-align:center;margin-top:8px}
+  .dbm{font-size:60px;font-weight:800;line-height:1;font-variant-numeric:tabular-nums;letter-spacing:-1px}
+  .dbm small{font-size:20px;color:var(--dim);font-weight:600}
+  .trend{font-size:15px;font-weight:700;margin-top:4px;height:20px}
+  .trend.up{color:var(--accent)} .trend.dn{color:var(--cyan)} .trend.flat{color:var(--dim)}
+  .mbar{height:18px;border-radius:999px;background:#0c1218;margin-top:14px;position:relative;overflow:hidden}
+  .mbar>i{position:absolute;left:0;top:0;bottom:0;border-radius:999px;transition:width .35s ease,background .35s}
+  .mbar>u{position:absolute;top:-3px;bottom:-3px;width:3px;background:#fff;opacity:.85;border-radius:2px}
+  .msub{display:flex;justify-content:space-between;color:var(--faint);font-size:11px;margin-top:6px}
+  svg.spark{width:100%;height:56px;margin-top:10px;display:block}
+  .bodyhint{color:var(--dim);font-size:12px;text-align:center;margin-top:10px;line-height:1.4}
+
+  /* heatmap */
+  .seg{display:flex;align-items:center;gap:8px;margin:18px 2px 8px}
+  .seg h2{font-size:14px;margin:0;font-weight:700}
+  .seg .sp{margin-left:auto;display:flex;gap:6px}
+  .gbtn{background:var(--bg2);border:1px solid var(--line);color:var(--dim);
+    border-radius:9px;padding:7px 10px;font-size:12px;font-weight:600;min-height:38px}
+  .gbtn:active{background:var(--line)}
+  .grid{display:grid;gap:7px;margin:4px 0 2px}
+  .cell{aspect-ratio:1;border-radius:12px;background:#0d141c;border:1px solid var(--line);
+    display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;
+    color:#0b0f14;position:relative;transition:background .3s,transform .1s;cursor:pointer;
+    font-variant-numeric:tabular-nums}
+  .cell:active{transform:scale(.94)}
+  .cell.empty{color:var(--faint)}
+  .cell .cam{position:absolute;top:4px;right:5px;font-size:14px}
+  .markbtn{width:100%;margin-top:10px;background:var(--accent);color:#0b0f14;border:0;
+    border-radius:14px;padding:16px;font-size:16px;font-weight:800;letter-spacing:.3px;min-height:56px;
+    box-shadow:0 6px 18px rgba(255,90,122,.35)}
+  .markbtn:active{transform:translateY(1px);box-shadow:0 3px 10px rgba(255,90,122,.3)}
+  .markbtn:disabled{background:var(--line);color:var(--faint);box-shadow:none}
+  .legend{display:flex;align-items:center;gap:8px;color:var(--faint);font-size:11px;margin-top:10px;justify-content:center}
+  .scale{height:8px;width:120px;border-radius:999px;
+    background:linear-gradient(90deg,hsl(220 70% 50%),hsl(140 65% 45%),hsl(50 90% 52%),hsl(0 85% 55%))}
+  .row2{display:flex;gap:8px;margin-top:8px}
+  .row2 .gbtn{flex:1;text-align:center}
+
+  /* radar */
+  .radar-wrap{position:relative;margin:12px auto 2px;max-width:340px}
+  svg.radar{width:100%;height:auto;display:block;touch-action:manipulation}
+  .rlbl{font-size:9px;fill:var(--dim);font-family:ui-monospace,Menlo,monospace}
+  .rdot{cursor:pointer}
+  .rdot:active{opacity:.7}
+  .rcount{text-align:center;color:var(--faint);font-size:12px;margin:2px 10px}
+
+  /* bottom tab bar */
+  nav{position:fixed;left:0;right:0;bottom:0;z-index:30;
+    background:rgba(13,19,26,.92);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
+    border-top:1px solid var(--line);
+    padding:8px env(safe-area-inset-right) calc(8px + env(safe-area-inset-bottom)) env(safe-area-inset-left)}
+  .tabs{max-width:560px;margin:0 auto;display:flex}
+  .tab{flex:1;background:none;border:0;color:var(--dim);font-size:12px;font-weight:600;
+    padding:6px;display:flex;flex-direction:column;align-items:center;gap:3px;min-height:48px}
+  .tab .ic{font-size:19px;line-height:1}
+  .tab.on{color:var(--accent)}
+  .foot{color:var(--faint);font-size:11px;text-align:center;margin:18px 10px 4px;line-height:1.5}
+
+  @media (prefers-reduced-motion: reduce){ *{animation:none!important;transition:none!important} }
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">
+    <span class="lens"><span class="ping"></span></span>
+    <h1>PEEPING TOM HUNTER <small>camera locator</small></h1>
+    <span class="demoflag">DEMO</span>
+  </div>
+</header>
+
+<div class="wrap">
+  <!-- RADAR VIEW (live overview of every camera at once) -->
+  <section id="vRadar" class="view on">
+    <div class="chips" id="rchips"></div>
+    <div class="radar-wrap"><svg class="radar" id="radarSvg" viewBox="0 0 300 300" preserveAspectRatio="xMidYMid meet"></svg></div>
+    <div class="rcount" id="rcount"></div>
+    <p class="foot">Live overview &mdash; distance from you shows <b>signal strength</b> (closer =
+      stronger), <b>not</b> compass direction. Tap a camera to home in on it. Each reading
+      refreshes as Recon re-scans its channel, so dots update every few seconds.</p>
+  </section>
+
+  <!-- FOUND VIEW -->
+  <section id="vFound" class="view">
+    <div class="chips" id="chips"></div>
+    <div id="list"></div>
+    <div class="hint" id="emptyHint" style="display:none"></div>
+    <p class="foot">Passive &middot; receive-only. Finds radio-active cameras
+      (streaming / cloud / BLE). A camera with its radios off, or wired-only, won't show.</p>
+  </section>
+
+  <!-- LOCATE VIEW -->
+  <section id="vLocate" class="view">
+    <div class="loc-head">
+      <span class="v" id="locVendor">No target</span>
+      <span class="m" id="locMac"></span>
+    </div>
+    <div class="readout">
+      <div class="dbm" id="dbm">—<small> dBm</small></div>
+      <div class="trend flat" id="trend">waiting for signal…</div>
+      <div class="mbar"><i id="mfill" style="width:0%"></i><u id="mpeak" style="left:0%"></u></div>
+      <div class="msub"><span>far &minus;90</span><span id="peakLbl">peak —</span><span>&minus;30 close</span></div>
+      <svg class="spark" id="spark" viewBox="0 0 300 56" preserveAspectRatio="none"></svg>
+      <div class="bodyhint">Turn slowly — the signal dips when the camera is <b>behind you</b>
+        (your body blocks it). That dip points at it.</div>
+    </div>
+
+    <div class="seg">
+      <h2>Room heatmap</h2>
+      <div class="sp">
+        <button class="gbtn" id="gMinus">–</button>
+        <span class="gbtn" id="gSize" style="pointer-events:none">4×4</span>
+        <button class="gbtn" id="gPlus">+</button>
+      </div>
+    </div>
+    <div class="grid" id="grid"></div>
+    <button class="markbtn" id="markBtn" disabled>Stand in a spot → tap its cell</button>
+    <div class="legend"><span>weak</span><span class="scale"></span><span>strong</span>
+      <span id="hotLbl" style="margin-left:6px"></span></div>
+    <div class="row2">
+      <button class="gbtn" id="clearBtn">Clear marks</button>
+      <button class="gbtn" id="exportBtn">Export</button>
+    </div>
+    <p class="foot">Relative map — a single receiver can't triangulate. Walk the room and
+      tap the cell where you're standing; the hottest cell is nearest the camera.</p>
+  </section>
+</div>
+
+<nav><div class="tabs">
+  <button class="tab on" id="tRadar"><span class="ic">📡</span>Radar</button>
+  <button class="tab" id="tFound"><span class="ic">📋</span>Found</button>
+  <button class="tab" id="tLocate"><span class="ic">🎯</span>Locate</button>
+  <button class="tab" id="tDemo"><span class="ic">▶</span>Demo</button>
+</div></nav>
+
+<script>
+"use strict";
+var S = {
+  found: [], radar: [], locate: null, target: null,
+  gridN: 4, marks: {}, last: null, hist: [],
+  demo: false, demoHot: 5, demoRssi: -75, demoTimer: 0
+};
+
+/* ---------- helpers ---------- */
+function $(id){ return document.getElementById(id); }
+function clamp(x,a,b){ return x<a?a:x>b?b:x; }
+function rssiT(r){ return clamp((r + 90) / 60, 0, 1); }            // 0 far … 1 close
+function rssiColor(r){ var t = rssiT(r); var h = 220 - 220*t; return "hsl(" + h.toFixed(0) + " 75% 50%)"; }
+function esc(s){ return (s==null?"":String(s)).replace(/[<>&]/g, function(c){ return {"<":"&lt;",">":"&gt;","&":"&amp;"}[c]; }); }
+async function getText(url){
+  try{ var r = await fetch(url + (url.indexOf("?")<0?"?":"&") + "t=" + Date.now(), {cache:"no-store"});
+       return r.ok ? await r.text() : null; }catch(e){ return null; }
+}
+
+/* ---------- data load ---------- */
+function parseFound(tsv){
+  var out = [];
+  tsv.split("\n").forEach(function(ln){
+    if(!ln.trim()) return;
+    var c = ln.split("\t");
+    if(c.length < 9) return;
+    out.push({kind:c[0], mac:c[1], vendor:c[2], conf:c[3], signals:+c[4],
+      band:c[5], chan:c[6], signal:c[7], name:c[8], evidence:(c[9]||"")});
+  });
+  return out;
+}
+async function loadFound(){
+  if(S.demo) return;
+  var t = await getText("found.tsv");
+  if(t !== null){ S.found = parseFound(t); renderFound(); }
+}
+async function loadLocate(){
+  if(S.demo) return;
+  var t = await getText("locate.json");
+  if(t === null){ S.locate = null; }
+  else { try{ S.locate = JSON.parse(t); }catch(e){ S.locate = null; } }
+  applyLocate();
+}
+
+/* ---------- RADAR view (live overview) ---------- */
+async function loadRadar(){
+  if(S.demo){ renderRadar(); return; }
+  var t = await getText("radar.json");
+  if(t !== null){
+    try{ var j = JSON.parse(t); S.radar = (j.cams||[]).map(function(c){ c.kind="wifi"; return c; }); }catch(e){}
+  }                                        // no radar.json yet -> fall back to the sweep snapshot
+  renderRadar();
+}
+function rssiOf(cam){                       // live rssi if present, else the sweep's signal
+  if(cam.rssi!=null && cam.rssi!=="") return +cam.rssi;
+  if(cam.signal!=null && cam.signal!=="" && cam.signal!=="?") return +cam.signal;
+  return null;
+}
+function hashAngle(s){                       // stable angle per MAC so dots don't jump around
+  var h=0; s=s||""; for(var i=0;i<s.length;i++){ h=(h*31 + s.charCodeAt(i))>>>0; }
+  return (h % 360) * Math.PI/180;
+}
+function renderRadar(){
+  var cams = (S.demo || !S.radar.length) ? S.found : S.radar;
+  cams = cams.filter(function(c){ return c.kind!=="bt"; });   // radar is Wi-Fi (recon.db) only
+  var cx=150, cy=150, maxR=118, svg="";
+  [40,80,118].forEach(function(rr,i){
+    svg += '<circle cx="150" cy="150" r="'+rr+'" fill="none" stroke="var(--line)" stroke-width="1"'+(i<2?' stroke-dasharray="3 5"':'')+'/>';
+  });
+  svg += '<line x1="150" y1="28" x2="150" y2="272" stroke="var(--line)" stroke-width="0.5" opacity="0.4"/>'+
+         '<line x1="32" y1="150" x2="268" y2="150" stroke="var(--line)" stroke-width="0.5" opacity="0.4"/>';
+  svg += '<text x="150" y="20" class="rlbl" text-anchor="middle">far / weak</text>';
+  svg += '<circle cx="150" cy="150" r="7" fill="var(--accent)"/>'+
+         '<circle cx="150" cy="150" r="13" fill="none" stroke="var(--accent)" stroke-width="1.5" opacity="0.5"/>'+
+         '<text x="150" y="172" class="rlbl" text-anchor="middle" style="fill:var(--ink);font-size:10px">YOU</text>';
+  cams.forEach(function(c,idx){
+    var r = rssiOf(c);
+    if(S.demo && r!=null) r = clamp(r + (Math.random()*5-2.5), -92, -33);  // liveliness in demo
+    var t = (r==null)?0:rssiT(r);            // 0 far..1 close
+    var frac = clamp(1 - t, 0.12, 0.97);     // close -> center
+    var a = hashAngle(c.mac||(""+idx));
+    var x = cx + Math.cos(a)*frac*maxR, y = cy + Math.sin(a)*frac*maxR;
+    var col = (r==null)?"var(--faint)":rssiColor(r);
+    var rad = c.conf==="STRONG"?8:c.conf==="MAYBE"?6:5;
+    var lbl = esc((c.vendor||"cam").slice(0,11)) + (r==null?"":" "+Math.round(r));
+    svg += '<g class="rdot" data-mac="'+esc(c.mac)+'">';
+    if(c.conf==="STRONG") svg += '<circle cx="'+x.toFixed(1)+'" cy="'+y.toFixed(1)+'" r="'+(rad+7)+'" fill="'+col+'" opacity="0.16"/>';
+    svg += '<circle cx="'+x.toFixed(1)+'" cy="'+y.toFixed(1)+'" r="'+rad+'" fill="'+col+'" stroke="#0b0f14" stroke-width="1"/>';
+    svg += '<text x="'+x.toFixed(1)+'" y="'+(y-rad-4).toFixed(1)+'" class="rlbl" text-anchor="middle">'+lbl+'</text>';
+    svg += '</g>';
+  });
+  $("radarSvg").innerHTML = svg;
+  Array.prototype.forEach.call($("radarSvg").querySelectorAll(".rdot"), function(el){
+    el.addEventListener("click", function(){
+      var mac = el.getAttribute("data-mac");
+      var cam = S.found.concat(S.radar).filter(function(x){return x.mac===mac;})[0];
+      if(cam) focusTarget(cam);
+    });
+  });
+  var cS = cams.filter(function(x){return x.conf==="STRONG";}).length;
+  $("rchips").innerHTML = chipHTML("var(--strong)",cS,"strong") + chipHTML("var(--cyan)",cams.length,"cameras");
+  $("rcount").textContent = cams.length ? "" : (S.demo?"":"No cameras yet — keep the sweep running.");
+}
+
+/* ---------- FOUND view ---------- */
+function confColor(c){ return c==="STRONG"?"var(--strong)":c==="MAYBE"?"var(--maybe)":"var(--weak)"; }
+function renderFound(){
+  var list = $("list"), chips = $("chips"), f = S.found;
+  var nS = f.filter(function(x){return x.conf==="STRONG";}).length;
+  var nW = f.filter(function(x){return x.kind==="wifi";}).length;
+  var nB = f.filter(function(x){return x.kind==="bt";}).length;
+  chips.innerHTML =
+    chipHTML("var(--strong)", nS, "strong") +
+    chipHTML("var(--cyan)", nW, "Wi-Fi") +
+    chipHTML("#8ab4ff", nB, "Bluetooth");
+  if(!f.length){
+    list.innerHTML = "";
+    $("emptyHint").style.display = "block";
+    $("emptyHint").innerHTML = S.demo ? "" : "No cameras detected yet.<br>Keep the sweep running, or tap <b>Demo</b> to preview.";
+    return;
+  }
+  $("emptyHint").style.display = "none";
+  list.innerHTML = f.map(function(x,i){
+    var t = x.signal==="?" ? .25 : rssiT(+x.signal);
+    var col = rssiColor(x.signal==="?" ? -78 : +x.signal);
+    var ev = x.evidence.split(";").filter(Boolean).slice(0,4)
+      .map(function(e){ return "<span>"+esc(e)+"</span>"; }).join("");
+    var icon = x.kind==="bt" ? "📶" : "📷";
+    return '<div class="card" data-i="'+i+'">'+
+      '<div class="edge" style="background:'+confColor(x.conf)+'"></div>'+
+      '<div class="top"><span class="vendor">'+icon+' '+esc(x.vendor||"Unknown")+'</span>'+
+      '<span class="pill '+x.conf+'">'+x.conf+'</span></div>'+
+      '<div class="meta"><span class="mono">'+esc(x.mac)+'</span>'+
+      (x.name?'<span>'+esc(x.name)+'</span>':'')+
+      '<span>'+esc(x.band)+(x.band!=="BT"?' GHz':'')+(x.chan!=="-"&&x.chan!=="?"?' · ch '+esc(x.chan):'')+'</span>'+
+      '<span class="mono">'+esc(x.signal)+(x.signal!=="?"?' dBm':'')+'</span></div>'+
+      '<div class="bar"><i style="width:'+(t*100).toFixed(0)+'%;background:'+col+'"></i></div>'+
+      (ev?'<div class="ev">'+ev+'</div>':'')+
+      '</div>';
+  }).join("");
+  Array.prototype.forEach.call(list.querySelectorAll(".card"), function(el){
+    el.addEventListener("click", function(){ focusTarget(S.found[+el.dataset.i]); });
+  });
+}
+function chipHTML(color, n, label){
+  return '<span class="chip"><span class="dot" style="background:'+color+'"></span><b>'+n+'</b> '+label+'</span>';
+}
+
+/* ---------- LOCATE view ---------- */
+function focusTarget(cam){
+  if(!cam) return;
+  S.target = cam.mac;
+  loadMarks();
+  $("locVendor").textContent = (cam.kind==="bt"?"📶 ":"📷 ") + (cam.vendor||"Unknown");
+  $("locMac").textContent = cam.mac;
+  S.hist = []; S.last = null;
+  switchView("Locate");
+  renderGrid();
+}
+function applyLocate(){
+  var r = null, vendor = null, mac = null, peak = null;
+  if(S.demo){ r = S.demoRssi; vendor="📷 Demo cam"; mac="de:m0:ca:fe:00:0"+S.demoHot; }
+  else if(S.locate && (!S.target || S.locate.mac===S.target)){
+    r = S.locate.rssi; vendor = (S.locate.vendor||"Camera"); mac = S.locate.mac; peak = S.locate.peak;
+    if(mac && mac!==S.target){ S.target = mac; loadMarks(); }
+  }
+  if(vendor){ $("locVendor").textContent = (vendor.indexOf("📷")<0&&vendor.indexOf("📶")<0?"📷 ":"")+vendor; }
+  if(mac){ $("locMac").textContent = mac; }
+  if(r == null){
+    $("dbm").innerHTML = "—<small> dBm</small>";
+    $("trend").className = "trend flat"; $("trend").textContent =
+      S.target ? "no live signal — lock this on the Pager panel" : "pick a camera on the Found tab";
+    $("mfill").style.width = "0%"; $("markBtn").disabled = true;
+    $("markBtn").textContent = "Stand in a spot → tap its cell";
+    return;
+  }
+  // readout
+  $("dbm").innerHTML = Math.round(r) + "<small> dBm</small>";
+  var t = rssiT(r);
+  $("mfill").style.width = (t*100).toFixed(0) + "%";
+  $("mfill").style.background = rssiColor(r);
+  if(peak==null || r>peak) peak = r;
+  $("mpeak").style.left = (rssiT(peak)*100).toFixed(0) + "%";
+  $("peakLbl").textContent = "peak " + Math.round(peak);
+  // trend
+  var tr = $("trend");
+  if(S.last!=null){
+    var d = r - S.last;
+    if(d >= 2){ tr.className="trend up"; tr.textContent="▲ WARMER — getting closer"; }
+    else if(d <= -2){ tr.className="trend dn"; tr.textContent="▼ colder — moving away"; }
+    else { tr.className="trend flat"; tr.textContent="• holding"; }
+  }
+  S.last = r;
+  S.hist.push(r); if(S.hist.length>80) S.hist.shift();
+  drawSpark();
+  S.liveRssi = r;
+  $("markBtn").disabled = false;
+  $("markBtn").textContent = "📍 Mark this spot  (" + Math.round(r) + " dBm)";
+}
+function drawSpark(){
+  var h = S.hist; if(h.length<2){ $("spark").innerHTML=""; return; }
+  var W=300, H=56, n=h.length, step=W/(n-1);
+  var pts = h.map(function(r,i){ return (i*step).toFixed(1)+","+((1-rssiT(r))*H).toFixed(1); });
+  var line = '<polyline fill="none" stroke="'+rssiColor(h[h.length-1])+'" stroke-width="2.5" points="'+pts.join(" ")+'"/>';
+  var area = '<polygon fill="'+rssiColor(h[h.length-1])+'" opacity="0.12" points="0,'+H+' '+pts.join(" ")+' '+W+','+H+'"/>';
+  $("spark").innerHTML = area + line;
+}
+
+/* ---------- heatmap grid ---------- */
+function markKey(){ return "pth.marks." + (S.target||"none"); }
+function loadMarks(){
+  try{ S.marks = JSON.parse(localStorage.getItem(markKey()) || "{}"); }catch(e){ S.marks = {}; }
+  renderGrid();
+}
+function saveMarks(){ try{ localStorage.setItem(markKey(), JSON.stringify(S.marks)); }catch(e){} }
+function renderGrid(){
+  var g = $("grid"), n = S.gridN;
+  g.style.gridTemplateColumns = "repeat("+n+",1fr)";
+  var vals = Object.keys(S.marks).map(function(k){ return S.marks[k]; });
+  var hot = vals.length ? Math.max.apply(null, vals) : null;
+  var html = "";
+  for(var i=0;i<n*n;i++){
+    var v = S.marks[i];
+    if(v==null){ html += '<div class="cell empty" data-c="'+i+'">·</div>'; }
+    else {
+      var isHot = (v===hot);
+      html += '<div class="cell" data-c="'+i+'" style="background:'+rssiColor(v)+'">'+
+        (isHot?'<span class="cam">📷</span>':'')+Math.round(v)+'</div>';
+    }
+  }
+  g.innerHTML = html;
+  Array.prototype.forEach.call(g.querySelectorAll(".cell"), function(el){
+    el.addEventListener("click", function(){ tapCell(+el.dataset.c); });
+  });
+  $("gSize").textContent = n+"×"+n;
+  $("hotLbl").textContent = hot!=null ? "📷 hottest "+Math.round(hot)+" dBm" : "";
+}
+function tapCell(i){
+  if(S.liveRssi==null){
+    flash($("markBtn"), "No live signal yet");
+    return;
+  }
+  var cur = S.marks[i];
+  // keep the STRONGEST reading seen in this cell
+  S.marks[i] = (cur==null) ? S.liveRssi : Math.max(cur, S.liveRssi);
+  saveMarks(); renderGrid();
+}
+function flash(el, msg){ var o=el.textContent; el.textContent=msg; setTimeout(function(){ applyLocate(); }, 900); }
+
+/* ---------- views / tabs ---------- */
+function switchView(which){
+  ["Radar","Found","Locate"].forEach(function(v){
+    $("v"+v).classList.toggle("on", which===v);
+    $("t"+v).classList.toggle("on", which===v);
+  });
+  window.scrollTo(0,0);
+  if(which==="Radar") renderRadar();
+}
+
+/* ---------- demo mode ---------- */
+function toggleDemo(){
+  S.demo = !S.demo;
+  document.body.classList.toggle("demo", S.demo);
+  $("tDemo").classList.toggle("on", S.demo);
+  if(S.demo){
+    S.demoHot = Math.floor(Math.random()*(S.gridN*S.gridN));
+    S.found = demoFound();
+    S.target = "de:m0:ca:fe:00:0"+S.demoHot;
+    S.hist=[]; S.last=null; S.marks={};
+    renderFound();
+    clearInterval(S.demoTimer);
+    S.demoTimer = setInterval(demoTick, 900);
+    demoTick();
+  } else {
+    clearInterval(S.demoTimer); S.demoTimer=0; S.liveRssi=null;
+    S.radar=[]; loadFound(); loadLocate(); loadRadar();
+  }
+}
+function demoFound(){
+  return [
+    {kind:"wifi",mac:"ec:71:db:aa:bb:01",vendor:"Wyze",conf:"STRONG",signals:2,band:"2.4",chan:"6",signal:"-46",name:"Wyze_1234",evidence:"oui~Wyze(high);ssid~wyze(high)"},
+    {kind:"wifi",mac:"77:88:99:aa:bb:06",vendor:"Reolink",conf:"STRONG",signals:1,band:"5",chan:"36",signal:"-58",name:"Reolink_Front",evidence:"ssid~reolink(high)"},
+    {kind:"bt",mac:"a85b4f112233",vendor:"Wyze",conf:"STRONG",signals:1,band:"BT",chan:"-",signal:"-50",name:"Wyze Cam v3",evidence:"btname~wyze(high)"},
+    {kind:"wifi",mac:"12:34:56:78:9a:03",vendor:"generic IP camera",conf:"MAYBE",signals:1,band:"5",chan:"161",signal:"-67",name:"IPCAM-01",evidence:"ssid~ip cam(med)"},
+    {kind:"wifi",mac:"68:02:b8:00:00:04",vendor:"Espressif",conf:"WEAK",signals:1,band:"2.4",chan:"1",signal:"-72",name:"",evidence:"oui~Espressif(low)"}
+  ];
+}
+function demoTick(){
+  // signal grows as your "position" (last tapped cell) nears the hidden hot cell
+  var tgt = S.demoHot, cur = (S.demoPos==null? -1 : S.demoPos), n=S.gridN;
+  var dist;
+  if(cur<0){ dist = n; }
+  else { var ax=cur%n, ay=(cur/n|0), bx=tgt%n, by=(tgt/n|0); dist = Math.abs(ax-bx)+Math.abs(ay-by); }
+  var base = -40 - dist*9;                        // close ≈ -40, far gets weaker
+  S.demoRssi = clamp(base + (Math.random()*6-3), -92, -33);
+  applyLocate();
+  if($("vRadar").classList.contains("on")) renderRadar();
+}
+
+/* ---------- boot ---------- */
+function init(){
+  $("tRadar").onclick = function(){ switchView("Radar"); };
+  $("tFound").onclick = function(){ switchView("Found"); };
+  $("tLocate").onclick = function(){ switchView("Locate"); };
+  $("tDemo").onclick = toggleDemo;
+  $("gPlus").onclick = function(){ S.gridN=clamp(S.gridN+1,3,6); renderGrid(); };
+  $("gMinus").onclick = function(){ S.gridN=clamp(S.gridN-1,3,6); renderGrid(); };
+  $("clearBtn").onclick = function(){ S.marks={}; saveMarks(); renderGrid(); };
+  $("exportBtn").onclick = exportMarks;
+  // in demo, tapping a cell also moves your "position" so the meter responds
+  var grid = $("grid");
+  grid.addEventListener("click", function(e){ var c=e.target.closest(".cell"); if(c&&S.demo){ S.demoPos=+c.dataset.c; demoTick(); } }, true);
+
+  renderGrid(); renderFound(); renderRadar();
+  loadFound(); loadLocate(); loadRadar();
+  if(location.search.indexOf("demo")>=0) toggleDemo();
+  setInterval(function(){ if(!document.hidden && !S.demo) loadFound(); }, 3000);
+  setInterval(function(){ if(!document.hidden && !S.demo) loadLocate(); }, 1000);
+  setInterval(function(){ if(!document.hidden && !S.demo) loadRadar(); }, 1500);
+}
+function exportMarks(){
+  var data = {target:S.target, grid:S.gridN, marks:S.marks, ts:Date.now()};
+  var a = document.createElement("a");
+  a.href = "data:application/json," + encodeURIComponent(JSON.stringify(data,null,2));
+  a.download = "pth_marks.json"; a.click();
+}
+document.addEventListener("DOMContentLoaded", init);
+</script>
+</body>
+</html>
