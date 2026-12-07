@@ -1,0 +1,3 @@
+12:00:01.111111 -58dBm signal antenna 0 340 MHz 11a ES SA:ec:71:db:aa:bb:01 BSSID:ec:71:db:aa:bb:01
+12:00:01.222222 -52dBm signal -55dBm signal antenna 1 11n SA:ec:71:db:aa:bb:01
+12:00:01.333333 -70dBm signal antenna 0 SA:ec:71:db:aa:bb:01
